@@ -214,11 +214,13 @@ HTTP failures throw `AIAPIError`, with `status` and `code`:
 
 ## `ai.deleteConversation(id)`
 
-Delete a viewer's conversation. Works with a token-backed client (`getAccessToken`) or server-side with `{ viewer }`:
+Delete a viewer's conversation. With a token-backed client (`getAccessToken`), Bold derives the viewer and access grants from the `bat_` token:
 
 ```typescript
 await bold.ai.deleteConversation('conv-id');
 ```
+
+For server-side calls on a verified-access conversation, pass the matching `{ viewer, access }` (and matching `focus` when deleting a focus-bound conversation; focus-bound `bat_` deletions also require the matching `focus` query parameter on `DELETE /api/v1/ai/chat/:id`).
 
 ## Browser-direct streaming with AI access tokens
 

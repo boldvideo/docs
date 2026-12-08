@@ -47,7 +47,7 @@ Most server-side integrations only ever need layer 1. Use layer 2 when you want 
 
 | Layer | Credential | Used by | For |
 |-------|-----------|---------|-----|
-| **1. Tenant API key** | `Authorization: Bearer bold_live_…` | Your backend | All standard endpoints: videos, viewers, AI, progress, community, server-side session management, and minting AI access tokens (`POST /api/v1/ai/tokens`) |
+| **1. Tenant API key** | `Authorization: Bearer bold_live_…` | Your backend | All standard endpoints: videos, viewers, AI, progress, community, and server-side session management. Minting AI access tokens (`POST /api/v1/ai/tokens`) requires a server-only `verified_ai_access` key (ordinary tenant keys return `403`) |
 | **2. AI access token** | `Authorization: Bearer bat_…` | Browser / mobile | Direct AI streaming, history, search, recommendations, and voice (`/api/v1/ai/chat*`, `/api/v1/ai/search`, `/api/v1/ai/recommendations`, `/api/v1/ai/voice/sessions`), scoped to one viewer and their collection grants |
 | **3. Viewer runtime** | Your auth provider's JWT + `X-Bold-Tenant-Slug` header | Your frontend | `/auth/sessions/*` and `/auth/challenges/*`: viewers registering and verifying their own device sessions |
 | **4. Admin controls** | Tenant API key | Your backend | `/admin/*`: auth policy and per-viewer session overrides |

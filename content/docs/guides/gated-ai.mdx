@@ -205,6 +205,7 @@ const stream = await bold.ai.chat({
 for await (const event of stream) {
   if (event.type === "text_delta") appendToAnswer(event.delta);
   if (event.type === "message_complete") {
+    replaceAnswer(event.content); // apply finalized answer content
     renderPointers(event.pointers);
     renderUpgradePrompts(event.lockedMatches);
   }
@@ -310,7 +311,7 @@ const OFFERS: Record<string, { label: string; href: string }> = {
 - **Sign-out / account switch:** Call `bold.ai.clearAccessToken()` so the previous user's cached token is dropped immediately.
 - **Scope changes (`409 ai_access_scope_changed`):** Conversations are cryptographically bound to the viewer's grants and focus. If a member's access changes (upgrade or downgrade) and they try to continue an old thread, Bold returns `409 ai_access_scope_changed`. Check with `isAccessScopeChangedError(err)` and start a new conversation with the fresh token.
 - **Emergency kill-switch:** Revoking the issuing `verified_ai_access` API key in Bold immediately invalidates every active `bat_` token it minted.
-- **Locking down your account:** Build and verify `bat_` tokens across web and mobile first. Once every client is migrated, contact Bold to enable **Require verified AI access** on your account so browser API keys and unscoped side routes fail closed with `403`.
+- **Locking down your account:** Build and verify `bat_` tokens across web and mobile first. Once every client is migrated, stop any existing voice sessions admitted under old credentials, then contact Bold to enable **Require verified AI access** on your account so browser API keys and unscoped side routes fail closed with `403`.
 
 ## Using the same contract with MCP Connect
 
