@@ -17,6 +17,7 @@ const GROUPS: Array<{ file: string; title: string }> = [
   { file: "ai-search", title: "AI Search" },
   { file: "ai-recommendations", title: "AI Recommendations" },
   { file: "ai-conversations", title: "AI Conversations" },
+  { file: "ai-voice", title: "AI Voice" },
   { file: "viewers", title: "Viewers" },
   { file: "progress", title: "Progress" },
   { file: "community", title: "Community" },
