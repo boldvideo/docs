@@ -1,7 +1,7 @@
 ---
 title: AI Methods
-description: Chat, semantic search, and recommendations, grounded in your videos
-updated_at: "2026-11-26"
+description: Chat, semantic search, recommendations, and browser-direct AI access tokens, grounded in your videos
+updated_at: "2026-12-08"
 ---
 
 The `ai` namespace is how your app talks to Bold's AI. Chat, search, and recommendations stream by default (see [Streaming](/sdk/streaming)) and accept `stream: false` for plain JSON. Conversation history methods return JSON.
@@ -51,6 +51,7 @@ const stream = await bold.ai.chat({
 | `stream` | `boolean` | `true` | SSE stream vs JSON |
 | `videoId` | `string` | - | Scope to a single video |
 | `currentTime` | `number` | - | Playback position (with `videoId`) |
+| `focus` | `ChatFocus` | - | Focus on a video (`{ videoId, currentTime? }`) while keeping library/entitlement context |
 | `conversationId` | `string` | - | Continue an existing conversation |
 | `collectionId` | `string` | - | Restrict context to a collection |
 | `tags` | `string[]` | - | Restrict context by tags |
@@ -210,6 +211,74 @@ HTTP failures throw `AIAPIError`, with `status` and `code`:
 | `404` | `viewer_not_found` | The viewer was not found |
 | `403` | `feature_disabled` | AI is disabled |
 | `403` | `verified_ai_route_unsupported` | Verified AI access keys cannot use this route |
+
+## `ai.deleteConversation(id)`
+
+Delete a viewer's conversation. With a token-backed client (`getAccessToken`), Bold derives the viewer and access grants from the `bat_` token:
+
+```typescript
+await bold.ai.deleteConversation('conv-id');
+```
+
+For server-side calls on a verified-access conversation, pass the matching `{ viewer, access }` (and matching `focus` when deleting a focus-bound conversation; focus-bound `bat_` deletions also require the matching `focus` query parameter on `DELETE /api/v1/ai/chat/:id`).
+
+## Browser-direct streaming with AI access tokens
+
+From `@boldvideo/bold-js` 3.6.0, browsers and mobile apps can stream AI chat, history, search, recommendations, and voice **directly from Bold** using short-lived signed access tokens (`bat_...`) — no SSE proxy route and no API key in client code. See [Gated AI & Entitlements](/guides/gated-ai) for the full architecture.
+
+### 1. Mint a token on your server (`ai.createAccessToken`)
+
+```typescript title="app/api/bold-token/route.ts"
+import { createClient } from '@boldvideo/bold-js';
+
+const bold = createClient(process.env.BOLD_VERIFIED_AI_KEY!);
+
+export async function POST() {
+  const user = await requireSignedInUser();
+  const access = await resolveBoldCollections(user.id);
+
+  const minted = await bold.ai.createAccessToken({
+    viewer: user.id,
+    access, // { answer?: string[], point?: string[], mention?: { collectionId, offer? }[] }
+    ttlSeconds: 1800,
+  });
+
+  return Response.json(minted, {
+    headers: { 'Cache-Control': 'private, no-store' },
+  });
+}
+```
+
+### 2. Stream directly in the browser (`getAccessToken`)
+
+Pass `getAccessToken` to `createClient()`. The SDK caches the token in memory, deduplicates concurrent mint requests, refreshes proactively before expiry, and retries once on `401`.
+
+```typescript
+import { createClient, isAccessScopeChangedError } from '@boldvideo/bold-js';
+
+const bold = createClient({
+  getAccessToken: async () => {
+    const res = await fetch('/api/bold-token', { method: 'POST' });
+    if (!res.ok) throw new Error(`Token mint failed (${res.status})`);
+    return res.json(); // accepts { token, expiresAt } or { token, expires_at }
+  },
+});
+
+// No viewer or access params needed — Bold reads both from the bat_ token.
+const stream = await bold.ai.chat({
+  prompt: 'How should I price my tiers?',
+  focus: { videoId: currentVideoId, currentTime: 120 },
+});
+
+// Token-scoped history omits viewer and calls GET /api/v1/ai/chat directly:
+const history = await bold.ai.listConversations({ limit: 20, offset: 0 });
+```
+
+### Token lifecycle helpers
+
+- `bold.ai.clearAccessToken()` — drop the cached token immediately (call on sign-out or account switch).
+- `await bold.ai.refreshAccessToken()` — force a fresh mint right away (call after a plan upgrade or course purchase).
+- `isAccessScopeChangedError(error)` — returns `true` on `409 ai_access_scope_changed`, when a viewer tries to continue a conversation whose bound entitlements or focus no longer match their current token. Start a new conversation on that error.
 
 ## Multi-turn without conversations
 

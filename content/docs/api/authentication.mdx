@@ -1,7 +1,7 @@
 ---
 title: Authentication
-description: API keys, Bearer tokens, and how the auth layers fit together
-updated_at: "2026-07-10"
+description: API keys, short-lived AI access tokens, and how the auth layers fit together
+updated_at: "2026-12-08"
 ---
 
 ## API keys
@@ -41,14 +41,15 @@ Your API key grants access to your whole channel, including viewer data. Treat i
   Building a viewer-facing frontend? Public content endpoints still require your key, so route those calls through your backend (the [Next.js starter](/sdk/nextjs-starter) shows the pattern with server components).
 </Callout>
 
-## The three auth layers
+## The auth layers
 
-Most integrations only ever need layer 1. The other two exist for session management (password-sharing prevention):
+Most server-side integrations only ever need layer 1. Use layer 2 when you want browsers or mobile apps to stream entitled AI directly from Bold without an SSE proxy, and layers 3–4 for session management (password-sharing prevention):
 
 | Layer | Credential | Used by | For |
 |-------|-----------|---------|-----|
-| **1. Tenant API key** | `Authorization: Bearer bold_live_…` | Your backend | All standard endpoints: videos, viewers, AI, progress, community, server-side session management |
-| **2. Viewer runtime** | Your auth provider's JWT + `X-Bold-Tenant-Slug` header | Your frontend | `/auth/sessions/*` and `/auth/challenges/*`: viewers registering and verifying their own device sessions |
-| **3. Admin controls** | Tenant API key | Your backend | `/admin/*`: auth policy and per-viewer session overrides |
+| **1. Tenant API key** | `Authorization: Bearer bold_live_…` | Your backend | All standard endpoints: videos, viewers, AI, progress, community, and server-side session management. Minting AI access tokens (`POST /api/v1/ai/tokens`) requires a server-only `verified_ai_access` key (ordinary tenant keys return `403`) |
+| **2. AI access token** | `Authorization: Bearer bat_…` | Browser / mobile | Direct AI streaming, history, search, recommendations, and voice (`/api/v1/ai/chat*`, `/api/v1/ai/search`, `/api/v1/ai/recommendations`, `/api/v1/ai/voice/sessions`), scoped to one viewer and their collection grants |
+| **3. Viewer runtime** | Your auth provider's JWT + `X-Bold-Tenant-Slug` header | Your frontend | `/auth/sessions/*` and `/auth/challenges/*`: viewers registering and verifying their own device sessions |
+| **4. Admin controls** | Tenant API key | Your backend | `/admin/*`: auth policy and per-viewer session overrides |
 
-The [Session Management SDK guide](/sdk/session-management) walks through when each layer comes into play.
+See [Gated AI & Entitlements](/guides/gated-ai) for short-lived `bat_` tokens and the [Session Management SDK guide](/sdk/session-management) for viewer device sessions.

@@ -5,20 +5,14 @@
       "AdminUploadPartsRequest": {
         "properties": {
           "part_numbers": {
-            "example": [
-              1,
-              2,
-              3
-            ],
+            "example": [1, 2, 3],
             "items": {
               "type": "integer"
             },
             "type": "array"
           }
         },
-        "required": [
-          "part_numbers"
-        ],
+        "required": ["part_numbers"],
         "title": "AdminUploadPartsRequest",
         "type": "object"
       },
@@ -37,9 +31,7 @@
             "content": "Kicking off week one — introduce yourself!",
             "created_at": "2024-03-01T12:00:00Z",
             "external_ref": "kajabi:post:9182",
-            "mentions": [
-              "outseta:XyZ789"
-            ],
+            "mentions": ["outseta:XyZ789"],
             "pinned": true,
             "pinned_at": "2024-03-01T12:05:00Z",
             "reactions": {
@@ -57,11 +49,7 @@
               },
               "category": {
                 "description": "Post category (optional, defaults to 'general')",
-                "enum": [
-                  "announcements",
-                  "q_and_a",
-                  "general"
-                ],
+                "enum": ["announcements", "q_and_a", "general"],
                 "example": "announcements",
                 "type": "string"
               },
@@ -105,16 +93,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "content",
-              "author"
-            ],
+            "required": ["content", "author"],
             "type": "object"
           }
         },
-        "required": [
-          "post"
-        ],
+        "required": ["post"],
         "title": "AdminCommunityPostCreate",
         "type": "object"
       },
@@ -122,11 +105,7 @@
         "description": "Route for a focus/access turn, identical on message_complete, JSON and assistant history. Absent without opt-in.",
         "properties": {
           "answered_from": {
-            "enum": [
-              "focus",
-              "library",
-              "none"
-            ],
+            "enum": ["focus", "library", "none"],
             "type": "string"
           },
           "focus": {
@@ -140,34 +119,21 @@
                 "type": "string"
               }
             },
-            "required": [
-              "video_id",
-              "title"
-            ],
+            "required": ["video_id", "title"],
             "type": "object"
           },
           "reason": {
-            "enum": [
-              "not_covered",
-              "requested"
-            ],
+            "enum": ["not_covered", "requested"],
             "nullable": true,
             "type": "string"
           },
           "widened_from": {
-            "enum": [
-              "focus"
-            ],
+            "enum": ["focus"],
             "nullable": true,
             "type": "string"
           }
         },
-        "required": [
-          "answered_from",
-          "widened_from",
-          "reason",
-          "focus"
-        ],
+        "required": ["answered_from", "widened_from", "reason", "focus"],
         "title": "ChatScope",
         "type": "object"
       },
@@ -211,12 +177,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "post_id",
-          "author",
-          "created_at"
-        ],
+        "required": ["id", "post_id", "author", "created_at"],
         "title": "Mention",
         "type": "object"
       },
@@ -234,10 +195,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "email",
-          "push"
-        ],
+        "required": ["email", "push"],
         "title": "NotificationChannels",
         "type": "object"
       },
@@ -288,20 +246,13 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "start",
-                "end",
-                "text"
-              ],
+              "required": ["start", "end", "text"],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": [
-          "language",
-          "segments"
-        ],
+        "required": ["language", "segments"],
         "title": "VideoTranscriptResponse",
         "type": "object"
       },
@@ -312,9 +263,7 @@
             "$ref": "#/components/schemas/Collection"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "CollectionResponse",
         "type": "object"
       },
@@ -345,10 +294,7 @@
             "type": "string"
           },
           "kind": {
-            "enum": [
-              "chunk",
-              "moment"
-            ],
+            "enum": ["chunk", "moment"],
             "type": "string"
           },
           "moment_id": {
@@ -377,12 +323,7 @@
             "type": "string"
           },
           "source_type": {
-            "enum": [
-              "transcript",
-              "resource",
-              "attachment",
-              "moment"
-            ],
+            "enum": ["transcript", "resource", "attachment", "moment"],
             "type": "string"
           },
           "speaker": {
@@ -468,18 +409,13 @@
                     "type": "boolean"
                   }
                 },
-                "required": [
-                  "ready",
-                  "failure_reason"
-                ],
+                "required": ["ready", "failure_reason"],
                 "type": "object"
               }
             ]
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminVideoResponse",
         "type": "object"
       },
@@ -558,9 +494,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "count"
-            ],
+            "required": ["count"],
             "type": "object"
           },
           "replies": {
@@ -602,10 +536,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "messages",
-          "reactions"
-        ],
+        "required": ["messages", "reactions"],
         "title": "VideoChatResponse",
         "type": "object"
       },
@@ -629,12 +560,7 @@
           },
           "confidence": {
             "description": "Retrieval confidence; none means no evidence was found",
-            "enum": [
-              "high",
-              "medium",
-              "low",
-              "none"
-            ],
+            "enum": ["high", "medium", "low", "none"],
             "nullable": true,
             "type": "string"
           },
@@ -693,11 +619,7 @@
           },
           "response_type": {
             "description": "Whether this is a direct answer, clarifying question, or retrieval result",
-            "enum": [
-              "answer",
-              "clarification",
-              "retrieval"
-            ],
+            "enum": ["answer", "clarification", "retrieval"],
             "type": "string"
           },
           "scope": {
@@ -721,12 +643,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "conversation_id",
-          "response_type",
-          "sources"
-        ],
+        "required": ["id", "conversation_id", "response_type", "sources"],
         "title": "LibraryAiChatResponse",
         "type": "object"
       },
@@ -740,9 +657,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "count"
-        ],
+        "required": ["count"],
         "title": "CommunityImportReactions",
         "type": "object"
       },
@@ -773,9 +688,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "collection_id"
-              ],
+              "required": ["collection_id"],
               "type": "object"
             },
             "maxItems": 200,
@@ -792,6 +705,71 @@
           }
         },
         "title": "ChatAccess",
+        "type": "object"
+      },
+      "AiAccessTokenRequest": {
+        "description": "Server-to-server request to mint a short-lived signed AI access token (`bat_...`) for a single viewer and explicit collection grants.",
+        "properties": {
+          "access": {
+            "description": "Explicit collection grants bound into the token. Missing lists default to empty; empty object `{}` grants no library retrieval. Every collection UUID must belong to this account.",
+            "properties": {
+              "answer": {
+                "default": [],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              "mention": {
+                "default": [],
+                "items": {
+                  "properties": {
+                    "collection_id": {
+                      "format": "uuid",
+                      "type": "string"
+                    },
+                    "offer": {
+                      "description": "Opaque offer key; defaults to collection_id",
+                      "maxLength": 64,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": ["collection_id"],
+                  "type": "object"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              "point": {
+                "default": [],
+                "items": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "maxItems": 200,
+                "type": "array"
+              }
+            },
+            "title": "AiAccessTokenAccess",
+            "type": "object"
+          },
+          "ttl": {
+            "default": 1800,
+            "description": "Token lifetime in seconds (60–3600, default 1800)",
+            "maximum": 3600,
+            "minimum": 60,
+            "type": "integer"
+          },
+          "viewer": {
+            "description": "Existing Bold viewer UUID or tenant external ID",
+            "type": "string"
+          }
+        },
+        "required": ["viewer", "access"],
+        "title": "AiAccessTokenRequest",
         "type": "object"
       },
       "MentionsResponse": {
@@ -828,19 +806,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "page",
-              "page_size",
-              "total_entries",
-              "total_pages"
-            ],
+            "required": ["page", "page_size", "total_entries", "total_pages"],
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "MentionsResponse",
         "type": "object"
       },
@@ -848,10 +818,7 @@
         "properties": {
           "role": {
             "default": "attendee",
-            "enum": [
-              "host",
-              "attendee"
-            ],
+            "enum": ["host", "attendee"],
             "type": "string"
           },
           "viewer": {
@@ -859,9 +826,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "viewer"
-        ],
+        "required": ["viewer"],
         "title": "VideoParticipantInput",
         "type": "object"
       },
@@ -891,12 +856,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "offer",
-          "collection_ids",
-          "video_count",
-          "titles"
-        ],
+        "required": ["offer", "collection_ids", "video_count", "titles"],
         "title": "ChatLockedMatch",
         "type": "object"
       },
@@ -906,9 +866,7 @@
             "$ref": "#/components/schemas/AdminCollectionRequest"
           }
         ],
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "title": "AdminCollectionCreateRequest",
         "type": "object"
       },
@@ -946,19 +904,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "page",
-              "page_size",
-              "total_entries",
-              "total_pages"
-            ],
+            "required": ["page", "page_size", "total_entries", "total_pages"],
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "CommunityPostsResponse",
         "type": "object"
       },
@@ -972,10 +922,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "ok",
-          "session_id"
-        ],
+        "required": ["ok", "session_id"],
         "title": "RevokeAuthSessionResponse",
         "type": "object"
       },
@@ -1005,9 +952,7 @@
                   "type": "string"
                 },
                 "status": {
-                  "enum": [
-                    "active"
-                  ],
+                  "enum": ["active"],
                   "type": "string"
                 }
               },
@@ -1024,9 +969,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "McpConnectionList",
         "type": "object"
       },
@@ -1058,11 +1001,7 @@
             "type": "integer"
           },
           "effective_device_limit_source": {
-            "enum": [
-              "policy",
-              "override",
-              "exempt"
-            ],
+            "enum": ["policy", "override", "exempt"],
             "type": "string"
           },
           "external_id": {
@@ -1112,16 +1051,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "viewer_id",
-              "session_management_exempt"
-            ],
+            "required": ["viewer_id", "session_management_exempt"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminSessionManagementExemptionResponse",
         "type": "object"
       },
@@ -1134,10 +1068,7 @@
             "type": "string"
           },
           "n": {
-            "enum": [
-              "source_open",
-              "video_progress"
-            ],
+            "enum": ["source_open", "video_progress"],
             "type": "string"
           },
           "playback_id": {
@@ -1161,12 +1092,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "n",
-          "interaction_id",
-          "playback_id",
-          "vid"
-        ],
+        "required": ["n", "interaction_id", "playback_id", "vid"],
         "title": "AudienceEventRequest",
         "type": "object"
       },
@@ -1182,9 +1108,7 @@
                 "type": "boolean"
               }
             },
-            "required": [
-              "deduplicated"
-            ],
+            "required": ["deduplicated"],
             "type": "object"
           }
         ],
@@ -1210,9 +1134,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "video_ids"
-        ],
+        "required": ["video_ids"],
         "title": "AdminCollectionVideosRequest",
         "type": "object"
       },
@@ -1238,10 +1160,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
+        "required": ["id", "title"],
         "title": "ConversationVideoContext",
         "type": "object"
       },
@@ -1262,9 +1181,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "video_id"
-        ],
+        "required": ["video_id"],
         "title": "ChatFocus",
         "type": "object"
       },
@@ -1306,10 +1223,7 @@
                   "type": "string"
                 },
                 "role": {
-                  "enum": [
-                    "user",
-                    "assistant"
-                  ],
+                  "enum": ["user", "assistant"],
                   "type": "string"
                 },
                 "sources": {
@@ -1374,11 +1288,7 @@
             "type": "string"
           },
           "privacy": {
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ],
+            "enum": ["public", "unlisted", "private"],
             "type": "string"
           },
           "published_at": {
@@ -1431,11 +1341,7 @@
             "type": "boolean"
           },
           "provider": {
-            "enum": [
-              "expo",
-              "fcm",
-              "apns"
-            ],
+            "enum": ["expo", "fcm", "apns"],
             "type": "string"
           },
           "session_id": {
@@ -1443,11 +1349,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "ok",
-          "session_id",
-          "provider"
-        ],
+        "required": ["ok", "session_id", "provider"],
         "title": "RegisterDeviceResponse",
         "type": "object"
       },
@@ -1570,9 +1472,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "external_id"
-        ],
+        "required": ["external_id"],
         "title": "CommunityImportAuthor",
         "type": "object"
       },
@@ -1616,10 +1516,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "source_url",
-          "title"
-        ],
+        "required": ["source_url", "title"],
         "title": "VideoIngestRequest",
         "type": "object"
       },
@@ -1645,16 +1542,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "marked_read",
-              "unread_count"
-            ],
+            "required": ["marked_read", "unread_count"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "MentionsReadResponse",
         "type": "object"
       },
@@ -1663,11 +1555,7 @@
         "properties": {
           "answered_from": {
             "description": "On scope events",
-            "enum": [
-              "focus",
-              "library",
-              "none"
-            ],
+            "enum": ["focus", "library", "none"],
             "type": "string"
           },
           "code": {
@@ -1676,12 +1564,7 @@
             "type": "string"
           },
           "confidence": {
-            "enum": [
-              "high",
-              "medium",
-              "low",
-              "none"
-            ],
+            "enum": ["high", "medium", "low", "none"],
             "nullable": true,
             "type": "string"
           },
@@ -1769,20 +1652,13 @@
             "type": "array"
           },
           "reason": {
-            "enum": [
-              "not_covered",
-              "requested"
-            ],
+            "enum": ["not_covered", "requested"],
             "nullable": true,
             "type": "string"
           },
           "response_type": {
             "description": "Terminal response discriminator",
-            "enum": [
-              "answer",
-              "clarification",
-              "retrieval"
-            ],
+            "enum": ["answer", "clarification", "retrieval"],
             "nullable": true,
             "type": "string"
           },
@@ -1796,10 +1672,7 @@
                 "$ref": "#/components/schemas/ChatScope"
               },
               {
-                "enum": [
-                  "focus",
-                  "library"
-                ],
+                "enum": ["focus", "library"],
                 "type": "string"
               }
             ],
@@ -1859,16 +1732,12 @@
             "type": "string"
           },
           "widened_from": {
-            "enum": [
-              "focus"
-            ],
+            "enum": ["focus"],
             "nullable": true,
             "type": "string"
           }
         },
-        "required": [
-          "type"
-        ],
+        "required": ["type"],
         "title": "AiStreamEvent",
         "type": "object"
       },
@@ -1881,15 +1750,11 @@
             "type": "array"
           },
           "error": {
-            "enum": [
-              "device_limit_exceeded"
-            ],
+            "enum": ["device_limit_exceeded"],
             "type": "string"
           }
         },
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "title": "DeviceLimitError",
         "type": "object"
       },
@@ -1906,10 +1771,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "error",
-          "details"
-        ],
+        "required": ["error", "details"],
         "title": "SearchErrorResponse",
         "type": "object"
       },
@@ -1939,11 +1801,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "code",
-          "message",
-          "resets_on"
-        ],
+        "required": ["code", "message", "resets_on"],
         "title": "VoiceAllowanceError",
         "type": "object"
       },
@@ -1971,10 +1829,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "code",
-          "message"
-        ],
+        "required": ["code", "message"],
         "title": "Error",
         "type": "object"
       },
@@ -1986,9 +1841,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "code"
-        ],
+        "required": ["code"],
         "title": "VerifyAuthChallengeRequest",
         "type": "object"
       },
@@ -2057,9 +1910,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "exempt"
-        ],
+        "required": ["exempt"],
         "title": "AdminSessionManagementExemptionRequest",
         "type": "object"
       },
@@ -2118,10 +1969,7 @@
           },
           "playback_mode": {
             "description": "How the public player should source the stream. \"native\" plays from Bold; \"source\" embeds a linked source provider (for example, YouTube). Always present.",
-            "enum": [
-              "native",
-              "source"
-            ],
+            "enum": ["native", "source"],
             "example": "native",
             "type": "string"
           },
@@ -2193,10 +2041,7 @@
             "type": "string"
           },
           "playback_policy": {
-            "enum": [
-              "public",
-              "signed"
-            ],
+            "enum": ["public", "signed"],
             "type": "string"
           },
           "legacy_video_url": {
@@ -2251,10 +2096,7 @@
                 },
                 "role": {
                   "description": "Whether this is the original language or a translation",
-                  "enum": [
-                    "source",
-                    "translation"
-                  ],
+                  "enum": ["source", "translation"],
                   "type": "string"
                 },
                 "subtitle_url": {
@@ -2319,10 +2161,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "title"
-        ],
+        "required": ["id", "title"],
         "title": "Video",
         "type": "object"
       },
@@ -2351,13 +2190,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "offset_ms",
-          "author",
-          "text",
-          "reply_to"
-        ],
+        "required": ["id", "offset_ms", "author", "text", "reply_to"],
         "title": "VideoChatMessage",
         "type": "object"
       },
@@ -2374,10 +2207,7 @@
             "$ref": "#/components/schemas/ConversationPagination"
           }
         },
-        "required": [
-          "conversations",
-          "pagination"
-        ],
+        "required": ["conversations", "pagination"],
         "title": "UnifiedConversationListResponse",
         "type": "object"
       },
@@ -2392,9 +2222,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "pinned"
-        ],
+        "required": ["pinned"],
         "title": "AdminCommunityPostPin",
         "type": "object"
       },
@@ -2408,10 +2236,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "ok",
-          "session_id"
-        ],
+        "required": ["ok", "session_id"],
         "title": "SessionManagementRevokeSessionResponse",
         "type": "object"
       },
@@ -2442,9 +2267,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "collection_id"
-              ],
+              "required": ["collection_id"],
               "type": "object"
             },
             "maxItems": 200,
@@ -2487,12 +2310,7 @@
           },
           "channel": {
             "description": "Optional analytics channel. Missing/unrecognized values become `unknown`; metadata never rejects the search.",
-            "enum": [
-              "portal",
-              "embed",
-              "api",
-              "mcp"
-            ],
+            "enum": ["portal", "embed", "api", "mcp"],
             "type": "string"
           },
           "client_name": {
@@ -2554,10 +2372,7 @@
           "search_mode": {
             "default": "settled",
             "description": "Use preview for typeahead: no interaction is recorded. Settle only on submit or result selection.",
-            "enum": [
-              "preview",
-              "settled"
-            ],
+            "enum": ["preview", "settled"],
             "type": "string"
           },
           "spoken_by": {
@@ -2598,9 +2413,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "title": "AiSearchRequest",
         "type": "object"
       },
@@ -2652,11 +2465,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "title",
-          "file_url"
-        ],
+        "required": ["id", "title", "file_url"],
         "title": "Attachment",
         "type": "object"
       },
@@ -2696,11 +2505,25 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "name"
-        ],
+        "required": ["id", "name"],
         "title": "CommunityAuthor",
+        "type": "object"
+      },
+      "AiAccessTokenResponse": {
+        "description": "Short-lived signed Bearer token for direct client AI access.",
+        "properties": {
+          "expires_at": {
+            "description": "UTC expiration timestamp",
+            "format": "date-time",
+            "type": "string"
+          },
+          "token": {
+            "description": "Signed Bearer token prefixed with `bat_`",
+            "type": "string"
+          }
+        },
+        "required": ["token", "expires_at"],
+        "title": "AiAccessTokenResponse",
         "type": "object"
       },
       "AiRecommendationsResponse": {
@@ -2764,10 +2587,54 @@
             "type": "array"
           }
         },
-        "required": [
-          "recommendations"
-        ],
+        "required": ["recommendations"],
         "title": "AiRecommendationsResponse",
+        "type": "object"
+      },
+      "AiAccessTokenAccess": {
+        "description": "Explicit collection grants bound into the token. Missing lists default to empty; empty object `{}` grants no library retrieval. Every collection UUID must belong to this account.",
+        "properties": {
+          "answer": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "mention": {
+            "default": [],
+            "items": {
+              "properties": {
+                "collection_id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "offer": {
+                  "description": "Opaque offer key; defaults to collection_id",
+                  "maxLength": 64,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": ["collection_id"],
+              "type": "object"
+            },
+            "maxItems": 200,
+            "type": "array"
+          },
+          "point": {
+            "default": [],
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "maxItems": 200,
+            "type": "array"
+          }
+        },
+        "title": "AiAccessTokenAccess",
         "type": "object"
       },
       "AdminErrorResponse": {
@@ -2792,9 +2659,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "title": "AdminErrorResponse",
         "type": "object"
       },
@@ -2810,10 +2675,7 @@
             "$ref": "#/components/schemas/SessionManagementViewerState"
           }
         },
-        "required": [
-          "viewer",
-          "data"
-        ],
+        "required": ["viewer", "data"],
         "title": "SessionManagementViewerSessionsResponse",
         "type": "object"
       },
@@ -2821,12 +2683,7 @@
         "properties": {
           "callback_status": {
             "description": "Callback delivery status",
-            "enum": [
-              "pending",
-              "delivered",
-              "failed",
-              "blocked"
-            ],
+            "enum": ["pending", "delivered", "failed", "blocked"],
             "nullable": true,
             "type": "string"
           },
@@ -2855,11 +2712,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "status",
-          "created_at"
-        ],
+        "required": ["id", "status", "created_at"],
         "title": "VideoIngestResponse",
         "type": "object"
       },
@@ -2951,10 +2804,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "video_id",
-          "sdp"
-        ],
+        "required": ["video_id", "sdp"],
         "title": "VoiceSessionRequest",
         "type": "object"
       },
@@ -2975,19 +2825,13 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "part_number",
-                "url"
-              ],
+              "required": ["part_number", "url"],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": [
-          "expires_in",
-          "parts"
-        ],
+        "required": ["expires_in", "parts"],
         "title": "AdminUploadPartsResponse",
         "type": "object"
       },
@@ -3023,9 +2867,7 @@
       "MentionsReadRequest": {
         "description": "Which mentions to mark read. Send `ids` to mark specific mentions, or `all: true`\nto mark every unread mention of the current viewer. Ids belonging to another\nviewer are ignored.\n",
         "example": {
-          "ids": [
-            "6b3d0d3e-2b0a-4c66-9a2f-6c1e0f4a7b21"
-          ]
+          "ids": ["6b3d0d3e-2b0a-4c66-9a2f-6c1e0f4a7b21"]
         },
         "properties": {
           "all": {
@@ -3057,11 +2899,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "limit",
-          "offset",
-          "has_more"
-        ],
+        "required": ["limit", "offset", "has_more"],
         "title": "ConversationPagination",
         "type": "object"
       },
@@ -3153,13 +2991,7 @@
             "type": "string"
           },
           "status": {
-            "enum": [
-              "queued",
-              "running",
-              "completed",
-              "failed",
-              "canceled"
-            ],
+            "enum": ["queued", "running", "completed", "failed", "canceled"],
             "type": "string"
           },
           "status_url": {
@@ -3193,10 +3025,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "source_url",
-                "status"
-              ],
+              "required": ["source_url", "status"],
               "type": "object"
             },
             "type": "array"
@@ -3271,11 +3100,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "id",
-          "name",
-          "slug"
-        ],
+        "required": ["id", "name", "slug"],
         "title": "Collection",
         "type": "object"
       },
@@ -3354,10 +3179,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "version",
-          "data"
-        ],
+        "required": ["version", "data"],
         "title": "ProjectSettings",
         "type": "object"
       },
@@ -3392,28 +3214,16 @@
             "type": "string"
           },
           "enforcement_mode": {
-            "enum": [
-              "block_new",
-              "kick_oldest",
-              "challenge_new"
-            ],
+            "enum": ["block_new", "kick_oldest", "challenge_new"],
             "type": "string"
           },
           "enforcement_phase": {
-            "enum": [
-              "off",
-              "shadow",
-              "enforce"
-            ],
+            "enum": ["off", "shadow", "enforce"],
             "type": "string"
           },
           "impossible_travel_mode": {
             "description": "Impossible travel detection mode. off disables detection.",
-            "enum": [
-              "off",
-              "flag_only",
-              "challenge"
-            ],
+            "enum": ["off", "flag_only", "challenge"],
             "type": "string"
           },
           "impossible_travel_speed_kmh": {
@@ -3442,19 +3252,13 @@
           },
           "degraded_reason": {
             "description": "Coarse public reason for degraded retrieval, when degraded is true",
-            "enum": [
-              "stage1_exhausted",
-              "query_vector_unavailable"
-            ],
+            "enum": ["stage1_exhausted", "query_vector_unavailable"],
             "nullable": true,
             "type": "string"
           },
           "retrieval_mode": {
             "description": "Whether the answer used the normal retrieval path or a degraded fallback path",
-            "enum": [
-              "normal",
-              "degraded"
-            ],
+            "enum": ["normal", "degraded"],
             "type": "string"
           },
           "sources_truncated": {
@@ -3466,10 +3270,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "retrieval_mode",
-          "degraded"
-        ],
+        "required": ["retrieval_mode", "degraded"],
         "title": "LibraryAiRetrievalMetadata",
         "type": "object"
       },
@@ -3489,11 +3290,7 @@
             "type": "string"
           },
           "platform": {
-            "enum": [
-              "web",
-              "ios",
-              "android"
-            ],
+            "enum": ["web", "ios", "android"],
             "type": "string"
           },
           "user_agent": {
@@ -3501,10 +3298,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "device_id",
-          "platform"
-        ],
+        "required": ["device_id", "platform"],
         "title": "CreateAuthSessionRequest",
         "type": "object"
       },
@@ -3514,9 +3308,7 @@
           "post": {
             "category": "announcements",
             "content": "Welcome to our community!",
-            "mentions": [
-              "outseta:AbC123"
-            ]
+            "mentions": ["outseta:AbC123"]
           }
         },
         "properties": {
@@ -3525,11 +3317,7 @@
             "properties": {
               "category": {
                 "description": "Post category (optional, defaults to 'general')",
-                "enum": [
-                  "announcements",
-                  "q_and_a",
-                  "general"
-                ],
+                "enum": ["announcements", "q_and_a", "general"],
                 "example": "announcements",
                 "type": "string"
               },
@@ -3545,15 +3333,11 @@
                 "$ref": "#/components/schemas/MentionsParam"
               }
             },
-            "required": [
-              "content"
-            ],
+            "required": ["content"],
             "type": "object"
           }
         },
-        "required": [
-          "post"
-        ],
+        "required": ["post"],
         "title": "CommunityPostCreate",
         "type": "object"
       },
@@ -3576,9 +3360,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "comment"
-        ],
+        "required": ["comment"],
         "title": "CommunityCommentUpdate",
         "type": "object"
       },
@@ -3605,10 +3387,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "ok",
-          "revoked_count"
-        ],
+        "required": ["ok", "revoked_count"],
         "title": "SessionManagementRevokeAllResponse",
         "type": "object"
       },
@@ -3620,11 +3399,7 @@
           },
           "category": {
             "description": "Post category",
-            "enum": [
-              "announcements",
-              "q_and_a",
-              "general"
-            ],
+            "enum": ["announcements", "q_and_a", "general"],
             "example": "announcements",
             "type": "string"
           },
@@ -3652,10 +3427,7 @@
                 "type": "array"
               }
             },
-            "required": [
-              "count",
-              "commented_by"
-            ],
+            "required": ["count", "commented_by"],
             "type": "object"
           },
           "content": {
@@ -3741,10 +3513,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "count",
-              "reacted_by"
-            ],
+            "required": ["count", "reacted_by"],
             "type": "object"
           },
           "updated_at": {
@@ -3778,15 +3547,11 @@
                 "type": "boolean"
               }
             },
-            "required": [
-              "enabled"
-            ],
+            "required": ["enabled"],
             "type": "object"
           }
         },
-        "required": [
-          "memory"
-        ],
+        "required": ["memory"],
         "title": "ViewerMemoryUpdate",
         "type": "object"
       },
@@ -3826,10 +3591,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "video_id",
-          "timestamp"
-        ],
+        "required": ["video_id", "timestamp"],
         "title": "FocusSource",
         "type": "object"
       },
@@ -3867,19 +3629,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "page",
-              "page_size",
-              "total_entries",
-              "total_pages"
-            ],
+            "required": ["page", "page_size", "total_entries", "total_pages"],
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "ViewersResponse",
         "type": "object"
       },
@@ -3915,10 +3669,7 @@
           },
           "kind": {
             "description": "Discriminates citation provenance:\n- `\"chunk\"` (default) — transcript chunk, resource, or attachment\n- `\"moment\"` — LLM-extracted curated moment (insight / story / framework / q_and_a / exercise)\nWhen `\"moment\"`, the `moment_id`, `type`, `summary`, and `transcript_excerpt`\nfields are populated.\n",
-            "enum": [
-              "chunk",
-              "moment"
-            ],
+            "enum": ["chunk", "moment"],
             "type": "string"
           },
           "matched_sentence": {
@@ -4058,13 +3809,7 @@
           },
           "type": {
             "description": "Moment type (present only when `kind=\"moment\"`)",
-            "enum": [
-              "insight",
-              "story",
-              "framework",
-              "q_and_a",
-              "exercise"
-            ],
+            "enum": ["insight", "story", "framework", "q_and_a", "exercise"],
             "nullable": true,
             "type": "string"
           },
@@ -4078,14 +3823,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "video_id",
-          "title",
-          "text",
-          "timestamp",
-          "cited"
-        ],
+        "required": ["id", "video_id", "title", "text", "timestamp", "cited"],
         "title": "Citation",
         "type": "object"
       },
@@ -4117,12 +3855,7 @@
           },
           "channel": {
             "description": "Optional caller channel for analytics. Missing or unrecognized values are recorded as `unknown` and never reject the AI request.",
-            "enum": [
-              "portal",
-              "embed",
-              "api",
-              "mcp"
-            ],
+            "enum": ["portal", "embed", "api", "mcp"],
             "type": "string"
           },
           "client_name": {
@@ -4256,9 +3989,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "title": "LibraryAiChatRequest",
         "type": "object"
       },
@@ -4269,9 +4000,7 @@
             "$ref": "#/components/schemas/NotificationChannels"
           }
         },
-        "required": [
-          "channels"
-        ],
+        "required": ["channels"],
         "title": "NotificationPreferencesResponse",
         "type": "object"
       },
@@ -4285,9 +4014,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "participants"
-        ],
+        "required": ["participants"],
         "title": "VideoParticipantsRequest",
         "type": "object"
       },
@@ -4298,9 +4025,7 @@
             "$ref": "#/components/schemas/Viewer"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ViewerResponse",
         "type": "object"
       },
@@ -4319,10 +4044,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "data",
-          "existing"
-        ],
+        "required": ["data", "existing"],
         "title": "AdminCollectionResponse",
         "type": "object"
       },
@@ -4350,20 +4072,13 @@
                   "type": "integer"
                 }
               },
-              "required": [
-                "part_number",
-                "size"
-              ],
+              "required": ["part_number", "size"],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "part_size",
-          "uploaded_parts"
-        ],
+        "required": ["id", "part_size", "uploaded_parts"],
         "title": "AdminUpload",
         "type": "object"
       },
@@ -4376,25 +4091,18 @@
             "type": "integer"
           }
         },
-        "required": [
-          "ok",
-          "revoked_count"
-        ],
+        "required": ["ok", "revoked_count"],
         "title": "AdminRevokeAllResponse",
         "type": "object"
       },
       "SelfManagementDisabledError": {
         "properties": {
           "error": {
-            "enum": [
-              "self_management_disabled"
-            ],
+            "enum": ["self_management_disabled"],
             "type": "string"
           }
         },
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "title": "SelfManagementDisabledError",
         "type": "object"
       },
@@ -4460,10 +4168,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "ok",
-          "session_id"
-        ],
+        "required": ["ok", "session_id"],
         "title": "AdminRevokeAuthSessionResponse",
         "type": "object"
       },
@@ -4472,12 +4177,7 @@
         "properties": {
           "accepted_media_types": {
             "description": "Accepted base64 media types (only present when enabled)",
-            "example": [
-              "image/png",
-              "image/jpeg",
-              "image/webp",
-              "image/gif"
-            ],
+            "example": ["image/png", "image/jpeg", "image/webp", "image/gif"],
             "items": {
               "type": "string"
             },
@@ -4494,9 +4194,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "enabled"
-        ],
+        "required": ["enabled"],
         "title": "MultimodalSettings",
         "type": "object"
       },
@@ -4586,9 +4284,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "viewer"
-            ],
+            "required": ["viewer"],
             "type": "object"
           },
           {
@@ -4599,9 +4295,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "name"
-            ],
+            "required": ["name"],
             "type": "object"
           }
         ],
@@ -4618,9 +4312,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "CollectionsResponse",
         "type": "object"
       },
@@ -4636,10 +4328,7 @@
             "$ref": "#/components/schemas/ConversationPagination"
           }
         },
-        "required": [
-          "conversations",
-          "pagination"
-        ],
+        "required": ["conversations", "pagination"],
         "title": "LibraryConversationListResponse",
         "type": "object"
       },
@@ -4671,25 +4360,17 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title"
-            ],
+            "required": ["id", "title"],
             "type": "object"
           },
           "kind": {
             "description": "Marks an answered-question item; starters have no `kind`",
-            "enum": [
-              "answered"
-            ],
+            "enum": ["answered"],
             "type": "string"
           },
           "reason": {
             "description": "`unanswered`: Pearl found nothing or only a weak answer when the viewer asked, so this video is the first real answer; show it prominently. `revisited`: Pearl had answered and the video covers the topic again; show it as a quiet hint. Up to three `unanswered` items come first, then at most one `revisited`.",
-            "enum": [
-              "unanswered",
-              "revisited"
-            ],
+            "enum": ["unanswered", "revisited"],
             "type": "string"
           },
           "text": {
@@ -4713,11 +4394,7 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "title",
-              "thumbnail"
-            ],
+            "required": ["id", "title", "thumbnail"],
             "type": "object"
           }
         },
@@ -4788,9 +4465,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "name"
-        ],
+        "required": ["name"],
         "title": "ViewerCreate",
         "type": "object"
       },
@@ -4800,10 +4475,7 @@
             "items": {
               "properties": {
                 "role": {
-                  "enum": [
-                    "host",
-                    "attendee"
-                  ],
+                  "enum": ["host", "attendee"],
                   "nullable": true,
                   "type": "string"
                 },
@@ -4812,18 +4484,13 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "viewer_id",
-                "role"
-              ],
+              "required": ["viewer_id", "role"],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": [
-          "participants"
-        ],
+        "required": ["participants"],
         "title": "VideoParticipantsResponse",
         "type": "object"
       },
@@ -4922,11 +4589,7 @@
           },
           "privacy": {
             "default": "unlisted",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ],
+            "enum": ["public", "unlisted", "private"],
             "type": "string"
           },
           "published_at": {
@@ -4956,9 +4619,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "source_url"
-        ],
+        "required": ["source_url"],
         "title": "AdminVideoIngestRequest",
         "type": "object"
       },
@@ -4978,9 +4639,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminDeviceLimitResponse",
         "type": "object"
       },
@@ -4993,9 +4652,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "limit"
-        ],
+        "required": ["limit"],
         "title": "SessionManagementDeviceLimitRequest",
         "type": "object"
       },
@@ -5015,29 +4672,18 @@
           },
           "order": {
             "default": "latest",
-            "enum": [
-              "latest",
-              "oldest"
-            ],
+            "enum": ["latest", "oldest"],
             "type": "string"
           },
           "privacy": {
             "default": "unlisted",
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ],
+            "enum": ["public", "unlisted", "private"],
             "type": "string"
           },
           "published_at_strategy": {
             "default": "source",
             "description": "source uses YouTube publish date (now if unavailable); none leaves published_at null",
-            "enum": [
-              "source",
-              "now",
-              "none"
-            ],
+            "enum": ["source", "now", "none"],
             "type": "string"
           },
           "source_url": {
@@ -5057,9 +4703,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "source_url"
-        ],
+        "required": ["source_url"],
         "title": "AdminImportRequest",
         "type": "object"
       },
@@ -5096,15 +4740,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "content"
-            ],
+            "required": ["content"],
             "type": "object"
           }
         },
-        "required": [
-          "comment"
-        ],
+        "required": ["comment"],
         "title": "AdminCommunityCommentUpdate",
         "type": "object"
       },
@@ -5117,9 +4757,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "file"
-        ],
+        "required": ["file"],
         "title": "ImageUploadRequest",
         "type": "object"
       },
@@ -5152,12 +4790,7 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "id",
-                    "name",
-                    "avatar_url",
-                    "archived"
-                  ],
+                  "required": ["id", "name", "avatar_url", "archived"],
                   "type": "object"
                 },
                 "comment_id": {
@@ -5187,10 +4820,7 @@
                         "type": "integer"
                       }
                     },
-                    "required": [
-                      "start",
-                      "end"
-                    ],
+                    "required": ["start", "end"],
                     "type": "object"
                   },
                   "type": "array"
@@ -5238,19 +4868,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "page",
-              "page_size",
-              "total_entries",
-              "total_pages"
-            ],
+            "required": ["page", "page_size", "total_entries", "total_pages"],
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "CommunitySearchResponse",
         "type": "object"
       },
@@ -5260,9 +4882,7 @@
             "$ref": "#/components/schemas/AdminImportRun"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminImportResponse",
         "type": "object"
       },
@@ -5284,9 +4904,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ConversationStartersResponse",
         "type": "object"
       },
@@ -5296,9 +4914,7 @@
             "$ref": "#/components/schemas/SessionManagementViewerState"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "SessionManagementViewerStateResponse",
         "type": "object"
       },
@@ -5409,9 +5025,7 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "collection_id"
-                  ],
+                  "required": ["collection_id"],
                   "type": "object"
                 },
                 "maxItems": 200,
@@ -5435,10 +5049,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "viewer",
-          "access"
-        ],
+        "required": ["viewer", "access"],
         "title": "McpConnectionApproval",
         "type": "object"
       },
@@ -5462,9 +5073,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "channels"
-        ],
+        "required": ["channels"],
         "title": "NotificationPreferencesUpdate",
         "type": "object"
       },
@@ -5479,9 +5088,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "VideosResponse",
         "type": "object"
       },
@@ -5506,9 +5113,7 @@
             "$ref": "#/components/schemas/Progress"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ProgressResponse",
         "type": "object"
       },
@@ -5523,9 +5128,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "PlaylistsResponse",
         "type": "object"
       },
@@ -5569,16 +5172,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "reacted",
-              "reactions_count"
-            ],
+            "required": ["reacted", "reactions_count"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ReactionResponse",
         "type": "object"
       },
@@ -5609,10 +5207,7 @@
           },
           "scope": {
             "description": "Conversation scope: video (video-scoped chat) or library (library-wide chat)",
-            "enum": [
-              "video",
-              "library"
-            ],
+            "enum": ["video", "library"],
             "nullable": true,
             "type": "string"
           },
@@ -5719,11 +5314,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "name",
-          "computed_display_name"
-        ],
+        "required": ["id", "name", "computed_display_name"],
         "title": "Viewer",
         "type": "object"
       },
@@ -5758,28 +5349,16 @@
             "type": "string"
           },
           "enforcement_mode": {
-            "enum": [
-              "block_new",
-              "kick_oldest",
-              "challenge_new"
-            ],
+            "enum": ["block_new", "kick_oldest", "challenge_new"],
             "type": "string"
           },
           "enforcement_phase": {
-            "enum": [
-              "off",
-              "shadow",
-              "enforce"
-            ],
+            "enum": ["off", "shadow", "enforce"],
             "type": "string"
           },
           "impossible_travel_mode": {
             "description": "Impossible travel detection mode. off disables detection.",
-            "enum": [
-              "off",
-              "flag_only",
-              "challenge"
-            ],
+            "enum": ["off", "flag_only", "challenge"],
             "type": "string"
           },
           "impossible_travel_speed_kmh": {
@@ -5815,9 +5394,7 @@
             "$ref": "#/components/schemas/MentionsSkipped"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "CommunityCommentResponse",
         "type": "object"
       },
@@ -5826,11 +5403,7 @@
         "properties": {
           "color_scheme": {
             "description": "Color scheme preference",
-            "enum": [
-              "light",
-              "dark",
-              "toggle"
-            ],
+            "enum": ["light", "dark", "toggle"],
             "type": "string"
           },
           "dark": {
@@ -5872,19 +5445,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "page",
-              "page_size",
-              "total_entries",
-              "total_pages"
-            ],
+            "required": ["page", "page_size", "total_entries", "total_pages"],
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "AdminVideosResponse",
         "type": "object"
       },
@@ -5916,10 +5481,7 @@
               "type": "string"
             }
           },
-          "required": [
-            "external_id",
-            "name"
-          ],
+          "required": ["external_id", "name"],
           "type": "object"
         },
         "maxItems": 5000,
@@ -5933,9 +5495,7 @@
             "$ref": "#/components/schemas/Video"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "VideoResponse",
         "type": "object"
       },
@@ -5948,10 +5508,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "ok",
-          "revoked_count"
-        ],
+        "required": ["ok", "revoked_count"],
         "title": "RevokeOthersResponse",
         "type": "object"
       },
@@ -5965,9 +5522,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "enabled"
-        ],
+        "required": ["enabled"],
         "title": "VoiceSettings",
         "type": "object"
       },
@@ -5975,10 +5530,7 @@
         "description": "Request for AI-powered video recommendations",
         "example": {
           "limit": 5,
-          "topics": [
-            "authentication",
-            "user management"
-          ]
+          "topics": ["authentication", "user management"]
         },
         "properties": {
           "collection_id": {
@@ -6019,19 +5571,14 @@
           },
           "topics": {
             "description": "Topics or learning goals",
-            "example": [
-              "authentication",
-              "getting started"
-            ],
+            "example": ["authentication", "getting started"],
             "items": {
               "type": "string"
             },
             "type": "array"
           }
         },
-        "required": [
-          "topics"
-        ],
+        "required": ["topics"],
         "title": "AiRecommendationsRequest",
         "type": "object"
       },
@@ -6049,32 +5596,21 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "message_id",
-                  "rating",
-                  "reasons",
-                  "note"
-                ],
+                "required": ["message_id", "rating", "reasons", "note"],
                 "type": "object"
               }
             ],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AiMessageFeedbackResponse",
         "type": "object"
       },
       "VerifyAuthSessionResponse": {
         "properties": {
           "reason": {
-            "enum": [
-              "session_not_found",
-              "session_revoked",
-              "session_expired"
-            ],
+            "enum": ["session_not_found", "session_revoked", "session_expired"],
             "nullable": true,
             "type": "string"
           },
@@ -6082,9 +5618,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "valid"
-        ],
+        "required": ["valid"],
         "title": "VerifyAuthSessionResponse",
         "type": "object"
       },
@@ -6137,10 +5671,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "ProgressListResponse",
         "type": "object"
       },
@@ -6152,10 +5683,7 @@
             "type": "string"
           },
           "rating": {
-            "enum": [
-              "up",
-              "down"
-            ],
+            "enum": ["up", "down"],
             "type": "string"
           },
           "reasons": {
@@ -6173,9 +5701,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "rating"
-        ],
+        "required": ["rating"],
         "title": "AiMessageFeedbackRequest",
         "type": "object"
       },
@@ -6196,9 +5722,7 @@
             "$ref": "#/components/schemas/SessionManagementViewerState"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "SessionManagementViewerResolveResponse",
         "type": "object"
       },
@@ -6207,17 +5731,12 @@
         "properties": {
           "type": {
             "description": "Hero section type",
-            "enum": [
-              "none",
-              "custom"
-            ],
+            "enum": ["none", "custom"],
             "example": "none",
             "type": "string"
           }
         },
-        "required": [
-          "type"
-        ],
+        "required": ["type"],
         "title": "HeroSettings",
         "type": "object"
       },
@@ -6272,10 +5791,7 @@
                   "type": "array"
                 },
                 "role": {
-                  "enum": [
-                    "user",
-                    "assistant"
-                  ],
+                  "enum": ["user", "assistant"],
                   "type": "string"
                 },
                 "scope": {
@@ -6291,10 +5807,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "conversation_id",
-          "messages"
-        ],
+        "required": ["conversation_id", "messages"],
         "title": "ConversationResponse",
         "type": "object"
       },
@@ -6314,11 +5827,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "error",
-          "status",
-          "timestamp"
-        ],
+        "required": ["error", "status", "timestamp"],
         "title": "ApiAuthErrorResponse",
         "type": "object"
       },
@@ -6344,12 +5853,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "session_id",
-          "sdp",
-          "max_seconds",
-          "idle_seconds"
-        ],
+        "required": ["session_id", "sdp", "max_seconds", "idle_seconds"],
         "title": "VoiceSessionResponse",
         "type": "object"
       },
@@ -6372,11 +5876,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "path",
-          "url",
-          "permanent"
-        ],
+        "required": ["path", "url", "permanent"],
         "title": "CustomRedirect",
         "type": "object"
       },
@@ -6396,11 +5896,7 @@
             "properties": {
               "category": {
                 "description": "Corrected category (optional; omitted leaves it unchanged)",
-                "enum": [
-                  "announcements",
-                  "q_and_a",
-                  "general"
-                ],
+                "enum": ["announcements", "q_and_a", "general"],
                 "example": "announcements",
                 "type": "string"
               },
@@ -6424,15 +5920,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "content"
-            ],
+            "required": ["content"],
             "type": "object"
           }
         },
-        "required": [
-          "post"
-        ],
+        "required": ["post"],
         "title": "AdminCommunityPostUpdate",
         "type": "object"
       },
@@ -6464,16 +5956,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "current_time",
-              "duration"
-            ],
+            "required": ["current_time", "duration"],
             "type": "object"
           }
         },
-        "required": [
-          "progress"
-        ],
+        "required": ["progress"],
         "title": "ProgressUpsert",
         "type": "object"
       },
@@ -6502,11 +5989,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "content",
-          "sources",
-          "query"
-        ],
+        "required": ["content", "sources", "query"],
         "title": "AiSearchResponse",
         "type": "object"
       },
@@ -6548,10 +6031,7 @@
           },
           "scope": {
             "description": "Conversation scope",
-            "enum": [
-              "video",
-              "library"
-            ],
+            "enum": ["video", "library"],
             "type": "string"
           },
           "status": {
@@ -6616,18 +6096,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "url",
-              "key",
-              "content_type",
-              "size"
-            ],
+            "required": ["url", "key", "content_type", "size"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ImageResponse",
         "type": "object"
       },
@@ -6640,11 +6113,7 @@
         "properties": {
           "provider": {
             "description": "Push provider for this token. Only `expo` is delivered today; `fcm` and `apns` are accepted and stored for clients that bypass Expo's relay.",
-            "enum": [
-              "expo",
-              "fcm",
-              "apns"
-            ],
+            "enum": ["expo", "fcm", "apns"],
             "type": "string"
           },
           "token": {
@@ -6653,10 +6122,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "provider",
-          "token"
-        ],
+        "required": ["provider", "token"],
         "title": "RegisterDeviceRequest",
         "type": "object"
       },
@@ -6672,11 +6138,7 @@
           },
           "color_scheme": {
             "description": "Color scheme",
-            "enum": [
-              "light",
-              "dark",
-              "toggle"
-            ],
+            "enum": ["light", "dark", "toggle"],
             "type": "string"
           },
           "custom_redirects": {
@@ -6718,9 +6180,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminViewerSessionsResponse",
         "type": "object"
       },
@@ -6739,11 +6199,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "challenge_required",
-          "challenge_id",
-          "email_hint"
-        ],
+        "required": ["challenge_required", "challenge_id", "email_hint"],
         "title": "AuthSessionChallengeResponse",
         "type": "object"
       },
@@ -6759,10 +6215,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "offset_ms",
-          "emoji"
-        ],
+        "required": ["offset_ms", "emoji"],
         "title": "VideoChatReaction",
         "type": "object"
       },
@@ -6808,10 +6261,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "AdminQuestionsResponse",
         "type": "object"
       },
@@ -6831,10 +6281,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "slug",
-                  "name"
-                ],
+                "required": ["slug", "name"],
                 "type": "object"
               },
               "features": {
@@ -6850,20 +6297,13 @@
                     "type": "boolean"
                   }
                 },
-                "required": [
-                  "viewers",
-                  "viewer_memory",
-                  "mcp"
-                ],
+                "required": ["viewers", "viewer_memory", "mcp"],
                 "type": "object"
               },
               "key": {
                 "properties": {
                   "kind": {
-                    "enum": [
-                      "tenant",
-                      "admin"
-                    ],
+                    "enum": ["tenant", "admin"],
                     "type": "string"
                   },
                   "short_id": {
@@ -6871,10 +6311,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "kind",
-                  "short_id"
-                ],
+                "required": ["kind", "short_id"],
                 "type": "object"
               },
               "user": {
@@ -6887,17 +6324,11 @@
                 "type": "object"
               }
             },
-            "required": [
-              "account",
-              "key",
-              "features"
-            ],
+            "required": ["account", "key", "features"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "Identity",
         "type": "object"
       },
@@ -6908,9 +6339,7 @@
             "$ref": "#/components/schemas/ViewerMemory"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "ViewerMemoryResponse",
         "type": "object"
       },
@@ -6943,11 +6372,7 @@
             "type": "string"
           },
           "privacy": {
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ],
+            "enum": ["public", "unlisted", "private"],
             "type": "string"
           },
           "published_at": {
@@ -6974,10 +6399,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "filename",
-          "size"
-        ],
+        "required": ["filename", "size"],
         "title": "AdminUploadRequest",
         "type": "object"
       },
@@ -7008,9 +6430,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "error"
-        ],
+        "required": ["error"],
         "title": "AuthChallengeError",
         "type": "object"
       },
@@ -7019,9 +6439,7 @@
         "properties": {
           "type": {
             "description": "Image type",
-            "enum": [
-              "url"
-            ],
+            "enum": ["url"],
             "type": "string"
           },
           "url": {
@@ -7029,10 +6447,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "type",
-          "url"
-        ],
+        "required": ["type", "url"],
         "title": "AiImageUrl",
         "type": "object"
       },
@@ -7051,11 +6466,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "video_id",
-          "conversations",
-          "pagination"
-        ],
+        "required": ["video_id", "conversations", "pagination"],
         "title": "VideoConversationListResponse",
         "type": "object"
       },
@@ -7065,9 +6476,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "device_code"
-        ],
+        "required": ["device_code"],
         "title": "CliLoginCollectRequest",
         "type": "object"
       },
@@ -7098,9 +6507,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AdminViewerResolveResponse",
         "type": "object"
       },
@@ -7111,13 +6518,7 @@
             "type": "string"
           },
           "channel": {
-            "enum": [
-              "portal",
-              "embed",
-              "api",
-              "mcp",
-              "unknown"
-            ],
+            "enum": ["portal", "embed", "api", "mcp", "unknown"],
             "type": "string"
           },
           "classified_at": {
@@ -7134,10 +6535,7 @@
             "type": "number"
           },
           "diagnosis": {
-            "enum": [
-              "hard_to_find",
-              "missing_knowledge"
-            ],
+            "enum": ["hard_to_find", "missing_knowledge"],
             "nullable": true,
             "type": "string"
           },
@@ -7154,11 +6552,7 @@
             "type": "boolean"
           },
           "kind": {
-            "enum": [
-              "search",
-              "video_chat",
-              "library_ask"
-            ],
+            "enum": ["search", "video_chat", "library_ask"],
             "type": "string"
           },
           "outcome": {
@@ -7178,11 +6572,7 @@
             "type": "string"
           },
           "quality_status": {
-            "enum": [
-              "open",
-              "resolved",
-              "dismissed"
-            ],
+            "enum": ["open", "resolved", "dismissed"],
             "type": "string"
           },
           "question": {
@@ -7216,11 +6606,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "video_id",
-                "title",
-                "timestamp"
-              ],
+              "required": ["video_id", "title", "timestamp"],
               "type": "object"
             },
             "nullable": true,
@@ -7238,20 +6624,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "id",
-              "display_name"
-            ],
+            "required": ["id", "display_name"],
             "type": "object"
           }
         },
-        "required": [
-          "id",
-          "asked_at",
-          "question",
-          "viewer",
-          "sources"
-        ],
+        "required": ["id", "asked_at", "question", "viewer", "sources"],
         "title": "AdminQuestion",
         "type": "object"
       },
@@ -7265,9 +6642,7 @@
             "$ref": "#/components/schemas/MentionsSkipped"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "CommunityPostResponse",
         "type": "object"
       },
@@ -7278,9 +6653,7 @@
             "type": "boolean"
           }
         },
-        "required": [
-          "exempt"
-        ],
+        "required": ["exempt"],
         "title": "SessionManagementExemptionRequest",
         "type": "object"
       },
@@ -7289,9 +6662,7 @@
         "example": {
           "comment": {
             "content": "Great post! Thanks for sharing.",
-            "mentions": [
-              "outseta:AbC123"
-            ]
+            "mentions": ["outseta:AbC123"]
           }
         },
         "properties": {
@@ -7316,15 +6687,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "content"
-            ],
+            "required": ["content"],
             "type": "object"
           }
         },
-        "required": [
-          "comment"
-        ],
+        "required": ["comment"],
         "title": "CommunityCommentCreate",
         "type": "object"
       },
@@ -7351,11 +6718,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "data",
-          "membership_count",
-          "already_member_ids"
-        ],
+        "required": ["data", "membership_count", "already_member_ids"],
         "title": "AdminCollectionVideosResponse",
         "type": "object"
       },
@@ -7363,10 +6726,7 @@
         "description": "`pending` until a person decides. `approved` carries one admin key per workspace, returned once.",
         "properties": {
           "status": {
-            "enum": [
-              "pending",
-              "approved"
-            ],
+            "enum": ["pending", "approved"],
             "type": "string"
           },
           "user": {
@@ -7394,19 +6754,13 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "slug",
-                "name",
-                "key"
-              ],
+              "required": ["slug", "name", "key"],
               "type": "object"
             },
             "type": "array"
           }
         },
-        "required": [
-          "status"
-        ],
+        "required": ["status"],
         "title": "CliLoginCollected",
         "type": "object"
       },
@@ -7417,9 +6771,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "continue_url"
-        ],
+        "required": ["continue_url"],
         "title": "McpConnectionContinuation",
         "type": "object"
       },
@@ -7577,11 +6929,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "timestamp",
-                "timestamp_end",
-                "timestamp_url"
-              ],
+              "required": ["timestamp", "timestamp_end", "timestamp_url"],
               "type": "object"
             },
             "maxItems": 2,
@@ -7647,9 +6995,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "CollectionVideosResponse",
         "type": "object"
       },
@@ -7662,12 +7008,7 @@
         "properties": {
           "channel": {
             "description": "Optional caller channel for analytics. Missing or unrecognized values are recorded as `unknown` and never reject the AI request.",
-            "enum": [
-              "portal",
-              "embed",
-              "api",
-              "mcp"
-            ],
+            "enum": ["portal", "embed", "api", "mcp"],
             "type": "string"
           },
           "client_name": {
@@ -7778,9 +7119,7 @@
             "nullable": true
           }
         },
-        "required": [
-          "prompt"
-        ],
+        "required": ["prompt"],
         "title": "AiChatRequest",
         "type": "object"
       },
@@ -7791,9 +7130,7 @@
             "type": "integer"
           }
         },
-        "required": [
-          "size"
-        ],
+        "required": ["size"],
         "title": "AdminUploadCompleteRequest",
         "type": "object"
       },
@@ -7852,16 +7189,11 @@
                 "type": "string"
               }
             },
-            "required": [
-              "content",
-              "author"
-            ],
+            "required": ["content", "author"],
             "type": "object"
           }
         },
-        "required": [
-          "comment"
-        ],
+        "required": ["comment"],
         "title": "AdminCommunityCommentCreate",
         "type": "object"
       },
@@ -7872,9 +7204,7 @@
             "$ref": "#/components/schemas/Playlist"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "PlaylistResponse",
         "type": "object"
       },
@@ -7889,10 +7219,7 @@
           },
           "source": {
             "description": "Whether this starter came from the collection's own list or the account fallback",
-            "enum": [
-              "collection",
-              "account"
-            ],
+            "enum": ["collection", "account"],
             "type": "string"
           },
           "text": {
@@ -7901,11 +7228,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "text",
-          "source",
-          "collection_id"
-        ],
+        "required": ["text", "source", "collection_id"],
         "title": "ConversationStarter",
         "type": "object"
       },
@@ -7931,9 +7254,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "AuthSessionsListResponse",
         "type": "object"
       },
@@ -7942,12 +7263,7 @@
         "properties": {
           "provider": {
             "description": "Analytics provider",
-            "enum": [
-              "none",
-              "plausible",
-              "ga4",
-              "fathom"
-            ],
+            "enum": ["none", "plausible", "ga4", "fathom"],
             "example": "none",
             "type": "string"
           },
@@ -7957,9 +7273,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "provider"
-        ],
+        "required": ["provider"],
         "title": "AnalyticsSettings",
         "type": "object"
       },
@@ -7982,13 +7296,7 @@
                 },
                 "source": {
                   "description": "Where the speaker's name came from, not how the viewer was linked",
-                  "enum": [
-                    null,
-                    "zoom",
-                    "transcript",
-                    "assemblyai",
-                    "manual"
-                  ],
+                  "enum": [null, "zoom", "transcript", "assemblyai", "manual"],
                   "nullable": true,
                   "type": "string"
                 },
@@ -8009,10 +7317,7 @@
                       "type": "string"
                     }
                   },
-                  "required": [
-                    "id",
-                    "external_id"
-                  ],
+                  "required": ["id", "external_id"],
                   "type": "object"
                 }
               },
@@ -8029,9 +7334,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "speakers"
-        ],
+        "required": ["speakers"],
         "title": "VideoSpeakersResponse",
         "type": "object"
       },
@@ -8061,10 +7364,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "data",
-          "meta"
-        ],
+        "required": ["data", "meta"],
         "title": "AdminImportsResponse",
         "type": "object"
       },
@@ -8102,11 +7402,7 @@
             "type": "array"
           }
         },
-        "required": [
-          "id",
-          "title",
-          "is_private"
-        ],
+        "required": ["id", "title", "is_private"],
         "title": "Playlist",
         "type": "object"
       },
@@ -8148,11 +7444,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "content",
-          "enabled",
-          "conversations_count"
-        ],
+        "required": ["content", "enabled", "conversations_count"],
         "title": "ViewerMemory",
         "type": "object"
       },
@@ -8172,15 +7464,11 @@
                 "type": "integer"
               }
             },
-            "required": [
-              "count"
-            ],
+            "required": ["count"],
             "type": "object"
           }
         },
-        "required": [
-          "data"
-        ],
+        "required": ["data"],
         "title": "MentionsUnreadCountResponse",
         "type": "object"
       },
@@ -8193,27 +7481,16 @@
           },
           "media_type": {
             "description": "MIME type of the image",
-            "enum": [
-              "image/png",
-              "image/jpeg",
-              "image/webp",
-              "image/gif"
-            ],
+            "enum": ["image/png", "image/jpeg", "image/webp", "image/gif"],
             "type": "string"
           },
           "type": {
             "description": "Image type",
-            "enum": [
-              "base64"
-            ],
+            "enum": ["base64"],
             "type": "string"
           }
         },
-        "required": [
-          "type",
-          "media_type",
-          "data"
-        ],
+        "required": ["type", "media_type", "data"],
         "title": "AiImageBase64",
         "type": "object"
       },
@@ -8274,28 +7551,20 @@
         "properties": {
           "skipped": {
             "description": "Supplied mention ids that were not recorded",
-            "example": [
-              "",
-              "outseta:unknown-shape"
-            ],
+            "example": ["", "outseta:unknown-shape"],
             "items": {
               "type": "string"
             },
             "type": "array"
           }
         },
-        "required": [
-          "skipped"
-        ],
+        "required": ["skipped"],
         "title": "MentionsSkipped",
         "type": "object"
       },
       "MentionsParam": {
         "description": "Mentioned members, given as **customer external ids** (e.g. Outseta uids) — never Bold\nviewer ids, because a mentioned member may not have a viewer yet. Bold resolves each id\nto a viewer, creating one it has never seen, and stores the mention rows in the same\ntransaction as the write.\n\nCapped at 25 ids. Duplicates collapse, a self-mention is dropped, and any id Bold could\nnot record is returned in `mentions.skipped` — a bad id never fails the write.\n\nBold does not parse `content`: it neither looks for `@handles` nor checks that a passed\nmention appears in the text.\n",
-        "example": [
-          "outseta:AbC123",
-          "outseta:XyZ789"
-        ],
+        "example": ["outseta:AbC123", "outseta:XyZ789"],
         "items": {
           "type": "string"
         },
@@ -8309,11 +7578,7 @@
           "post": {
             "properties": {
               "category": {
-                "enum": [
-                  "announcements",
-                  "q_and_a",
-                  "general"
-                ],
+                "enum": ["announcements", "q_and_a", "general"],
                 "type": "string"
               },
               "content": {
@@ -8331,9 +7596,7 @@
             "type": "object"
           }
         },
-        "required": [
-          "post"
-        ],
+        "required": ["post"],
         "title": "CommunityPostUpdate",
         "type": "object"
       },
@@ -8350,10 +7613,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "id",
-                "name"
-              ],
+              "required": ["id", "name"],
               "type": "object"
             },
             "type": "array"
@@ -8387,11 +7647,7 @@
             "type": "string"
           },
           "privacy_level": {
-            "enum": [
-              "public",
-              "unlisted",
-              "private"
-            ],
+            "enum": ["public", "unlisted", "private"],
             "type": "string"
           },
           "published_at": {
@@ -8445,11 +7701,7 @@
                   "type": "string"
                 }
               },
-              "required": [
-                "id",
-                "name",
-                "slug"
-              ],
+              "required": ["id", "name", "slug"],
               "type": "object"
             },
             "type": "array"
@@ -8536,12 +7788,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "conversation_id",
-          "message_id",
-          "content",
-          "video_id"
-        ],
+        "required": ["conversation_id", "message_id", "content", "video_id"],
         "title": "AiChatResponse",
         "type": "object"
       }
@@ -8622,9 +7869,7 @@
           }
         },
         "summary": "Count unread mentions of the current viewer",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/viewers/{viewer_id}/memory": {
@@ -8682,9 +7927,7 @@
           }
         },
         "summary": "Clear a viewer's memory",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "get": {
         "callbacks": {},
@@ -8744,9 +7987,7 @@
           }
         },
         "summary": "Get a viewer's memory",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "patch": {
         "callbacks": {},
@@ -8837,9 +8078,7 @@
           }
         },
         "summary": "Update a viewer's memory settings",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       }
     },
     "/api/v1/admin/viewers/by-external-id/{external_id}": {
@@ -8895,9 +8134,7 @@
           }
         ],
         "summary": "Resolve an upstream IdP user ID to a Bold viewer_id",
-        "tags": [
-          "Admin Viewers"
-        ]
+        "tags": ["Admin Viewers"]
       }
     },
     "/api/v1/admin/viewers/{viewer_id}/sessions/{id}/revoke": {
@@ -8973,9 +8210,7 @@
           }
         ],
         "summary": "Admin-revoke a single session",
-        "tags": [
-          "Admin Auth Sessions"
-        ]
+        "tags": ["Admin Auth Sessions"]
       }
     },
     "/api/v1/admin/insights/questions": {
@@ -9050,12 +8285,7 @@
             "name": "reason",
             "required": false,
             "schema": {
-              "enum": [
-                "hard_to_find",
-                "low_confidence",
-                "error",
-                "slow"
-              ],
+              "enum": ["hard_to_find", "low_confidence", "error", "slow"],
               "type": "string"
             }
           },
@@ -9065,11 +8295,7 @@
             "name": "status",
             "required": false,
             "schema": {
-              "enum": [
-                "open",
-                "resolved",
-                "dismissed"
-              ],
+              "enum": ["open", "resolved", "dismissed"],
               "type": "string"
             }
           },
@@ -9079,11 +8305,7 @@
             "name": "kind",
             "required": false,
             "schema": {
-              "enum": [
-                "search",
-                "video_chat",
-                "library_ask"
-              ],
+              "enum": ["search", "video_chat", "library_ask"],
               "type": "string"
             }
           },
@@ -9109,13 +8331,7 @@
             "name": "channel",
             "required": false,
             "schema": {
-              "enum": [
-                "portal",
-                "embed",
-                "api",
-                "mcp",
-                "unknown"
-              ],
+              "enum": ["portal", "embed", "api", "mcp", "unknown"],
               "type": "string"
             }
           },
@@ -9198,9 +8414,7 @@
           }
         ],
         "summary": "Read viewer questions (admin)",
-        "tags": [
-          "Admin Insights"
-        ]
+        "tags": ["Admin Insights"]
       }
     },
     "/api/v1/collections/{collection_id}/videos": {
@@ -9290,15 +8504,13 @@
           }
         },
         "summary": "List videos in a collection",
-        "tags": [
-          "Collections"
-        ]
+        "tags": ["Collections"]
       }
     },
     "/api/v1/event": {
       "post": {
         "callbacks": {},
-        "description": "SDK analytics beacon. `n=source_open` and `n=video_progress` payloads containing\n`interaction_id` or `playback_id` use the audience path. Other event names retain\nlegacy handling even with extra ID fields. The authenticated tenant is authoritative.\n\n`source_open` records the server receipt time for the first open. Progress must\nfollow an explicit open and reports cumulative elapsed PLAYING wall-clock time,\nnot playhead position. Timestamped citations must retain the cited video's `vid`.\nDelivery and capture are best effort: authenticated active accounts receive 202, not a durable\nacknowledgement; retries may continue for about 31 seconds, but restart,\noverload, or expiry can lose data.\n",
+        "description": "SDK analytics beacon. `n=source_open` and `n=video_progress` payloads containing\n`interaction_id` or `playback_id` use the audience path. Other event names retain\nlegacy handling even with extra ID fields. The authenticated tenant is authoritative.\nLegacy video progress uses the playhead position and duration in seconds.\nA position of zero records the beginning of the video.\n\n`source_open` records the server receipt time for the first open. Progress must\nfollow an explicit open and reports cumulative elapsed PLAYING wall-clock time,\nnot playhead position. Timestamped citations must retain the cited video's `vid`.\nDelivery and capture are best effort: authenticated active accounts receive 202, not a durable\nacknowledgement; retries may continue for about 31 seconds, but restart,\noverload, or expiry can lose data.\n",
         "operationId": "BoldAdminWeb.Api.MetricsController.event",
         "parameters": [],
         "requestBody": {
@@ -9338,9 +8550,7 @@
           }
         },
         "summary": "Track event",
-        "tags": [
-          "Analytics"
-        ]
+        "tags": ["Analytics"]
       }
     },
     "/api/v1/admin/uploads/{id}/complete": {
@@ -9438,9 +8648,7 @@
           }
         ],
         "summary": "Complete an upload (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/admin/collections/{id}": {
@@ -9518,9 +8726,7 @@
           }
         ],
         "summary": "Update a collection (admin)",
-        "tags": [
-          "Admin Collections"
-        ]
+        "tags": ["Admin Collections"]
       }
     },
     "/api/v1/auth/sessions/revoke-others": {
@@ -9605,9 +8811,7 @@
           }
         ],
         "summary": "Revoke all of the authenticated viewer's sessions except the current one",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       }
     },
     "/api/v1/videos": {
@@ -9700,9 +8904,7 @@
           }
         },
         "summary": "List public videos",
-        "tags": [
-          "Videos"
-        ]
+        "tags": ["Videos"]
       }
     },
     "/api/v1/viewers/{viewer_id}/progress": {
@@ -9782,9 +8984,7 @@
           }
         },
         "summary": "List viewer progress",
-        "tags": [
-          "Progress"
-        ]
+        "tags": ["Progress"]
       }
     },
     "/api/v1/auth/sessions/{id}/device": {
@@ -9891,9 +9091,7 @@
           }
         ],
         "summary": "Register a device push token on a session",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       }
     },
     "/api/v1/admin/viewers/{viewer_id}/sessions/revoke-all": {
@@ -9960,9 +9158,7 @@
           }
         ],
         "summary": "Admin-revoke every active session for a viewer",
-        "tags": [
-          "Admin Auth Sessions"
-        ]
+        "tags": ["Admin Auth Sessions"]
       }
     },
     "/api/v1/community/search": {
@@ -10087,9 +9283,7 @@
           }
         },
         "summary": "Search community discussions",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/admin/uploads": {
@@ -10187,9 +9381,7 @@
           }
         ],
         "summary": "Start or resume an upload of a local file (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/auth/challenges/{id}/verify": {
@@ -10286,15 +9478,13 @@
           }
         ],
         "summary": "Verify an auth challenge code",
-        "tags": [
-          "Auth Challenges"
-        ]
+        "tags": ["Auth Challenges"]
       }
     },
     "/api/v1/ai/chat/{id}": {
       "delete": {
         "callbacks": {},
-        "description": "Delete a library-scoped conversation. Bound conversations require the same verified credential and viewer/access/focus query parameters as history, even after disabling the policy.",
+        "description": "Delete a library-scoped conversation. Bound conversations accept either a server-only verified key (with viewer/access/focus query parameters) or a short-lived signed `bat_` token (which supplies viewer and access automatically; pass focus query JSON only if focus-bound), even after disabling the policy.",
         "operationId": "BoldAdminWeb.Api.AskStreamController.delete",
         "parameters": [
           {
@@ -10403,13 +9593,11 @@
           }
         },
         "summary": "Delete a library chat conversation",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "get": {
         "callbacks": {},
-        "description": "Retrieve the full message history for a library conversation. Includes starting channel and client (assistant name); client is null for ordinary/legacy conversations or when MCP is disabled. Verified-access history requires a server-only verified key, viewer and matching access/focus query objects (JSON strings using POST snake_case keys). Unbound or changed scope returns 409 ai_access_scope_changed; start a new conversation. Protection remains after disabling the policy. Every focus video must still pass the current credential's AI video gate; otherwise 404. Sources carry fresh playback tokens for signed videos, null otherwise. Each assistant message includes its persisted interaction_id when available; otherwise null.",
+        "description": "Retrieve the full message history for a library conversation. Includes starting channel and client (assistant name); client is null for ordinary/legacy conversations or when MCP is disabled. Verified-access history accepts either a server-only verified key (with viewer and matching access/focus query objects as JSON strings using POST snake_case keys) or a short-lived signed `bat_` token (which supplies viewer and access automatically; pass focus query JSON only if the conversation is focus-bound). Unbound or changed scope returns 409 ai_access_scope_changed; start a new conversation. Protection remains after disabling the policy. Every focus video must still pass the current credential's AI video gate; otherwise 404. Sources carry fresh playback tokens for signed videos, null otherwise. Each assistant message includes its persisted interaction_id when available; otherwise null.",
         "operationId": "BoldAdminWeb.Api.AskStreamController.show_4",
         "parameters": [
           {
@@ -10512,13 +9700,11 @@
           }
         },
         "summary": "Get conversation history",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "post": {
         "callbacks": {},
-        "description": "Continue an existing conversation with follow-up questions.\nspoken_by and attended_by have the same admin-only contract as the initial chat.\nRepeat them each turn; they are not persisted and history is not re-filtered.\nUnknown viewers return 404; missing/unavailable speaker index settings return 503\nbefore SSE. Combining either filter with focus returns 400, never an unfiltered answer.\nMCP chat credentials can continue only their connection's viewer's library conversations;\ncurrent connection grants replace body grants, and revoked/expired credentials are refused.\nVerified-access conversations require the server-only credential, resolved viewer and matching\nnormalized access/focus on every turn, even after disabling the tenant policy. Changed grants\nor focus return 409 ai_access_scope_changed; start a new conversation. current_time may change.\nSend focus on each turn to select a video, change it, or omit it to return\nto library chat. Focus answers and widened answers share this conversation;\nscope is returned on message_complete, JSON, and assistant history.\nRepeat access lists on every turn; they are never reused from a previous request.\nAccess has the same empty-list, confidence, pointers and locked-match semantics\nas the initial chat request. synthesize=false skips focus answering and both probes.\nVideo sources include a fresh playback_token for signed playback; public and non-playback sources use null.\n\nThe AI maintains context from previous messages in the conversation.\nJSON and `message_complete` include `interaction_id` and the persisted assistant\n`message_id` for feedback on answers and clarifications. Reuse a UUID `request_id`\nfor retries of the same turn. This deduplicates best-effort asynchronous\nanalytics, not model execution or responses.\nOptional channel/client metadata is outside retry identity; invalid values are\nrecorded as unknown and never reject the request.\nError responses omit internal provider and exception details.\nAnswer responses include public-safe retrieval metadata: `retrieval_mode`, `degraded`,\nand `degraded_reason`.\n\nWhen `synthesize` is false, successful retrieval returns ordered uncited evidence with\n`response_type: \"retrieval\"`. SSE uses one terminal `message_complete` event carrying that\nretrieval result. Query planning can still return a clarification response before retrieval.\n\nAnswers are finalized the same way as \"Chat with your video library\": claims\ncarrying unknown citation markers are removed, exact cited video titles become\nMarkdown links, and the terminal `answer` event is authoritative over\nconcatenated `text_delta` chunks.\n",
+        "description": "Continue an existing conversation with follow-up questions.\nspoken_by and attended_by have the same admin-only contract as the initial chat.\nRepeat them each turn; they are not persisted and history is not re-filtered.\nUnknown viewers return 404; missing/unavailable speaker index settings return 503\nbefore SSE. Combining either filter with focus returns 400, never an unfiltered answer.\nMCP chat credentials can continue only their connection's viewer's library conversations;\ncurrent connection grants replace body grants, and revoked/expired credentials are refused.\nVerified-access conversations require either a server-only verified key (with resolved viewer\nand matching normalized access/focus) or a short-lived signed `bat_` token (which supplies\nviewer and access automatically), even after disabling the tenant policy. Changed grants\nor focus return 409 ai_access_scope_changed; start a new conversation. current_time may change.\nSend focus on each turn to select a video, change it, or omit it to return\nto library chat. Focus answers and widened answers share this conversation;\nscope is returned on message_complete, JSON, and assistant history.\nRepeat access lists on every turn; they are never reused from a previous request.\nAccess has the same empty-list, confidence, pointers and locked-match semantics\nas the initial chat request. synthesize=false skips focus answering and both probes.\nVideo sources include a fresh playback_token for signed playback; public and non-playback sources use null.\n\nThe AI maintains context from previous messages in the conversation.\nJSON and `message_complete` include `interaction_id` and the persisted assistant\n`message_id` for feedback on answers and clarifications. Reuse a UUID `request_id`\nfor retries of the same turn. This deduplicates best-effort asynchronous\nanalytics, not model execution or responses.\nOptional channel/client metadata is outside retry identity; invalid values are\nrecorded as unknown and never reject the request.\nError responses omit internal provider and exception details.\nAnswer responses include public-safe retrieval metadata: `retrieval_mode`, `degraded`,\nand `degraded_reason`.\n\nWhen `synthesize` is false, successful retrieval returns ordered uncited evidence with\n`response_type: \"retrieval\"`. SSE uses one terminal `message_complete` event carrying that\nretrieval result. Query planning can still return a clarification response before retrieval.\n\nAnswers are finalized the same way as \"Chat with your video library\": claims\ncarrying unknown citation markers are removed, exact cited video titles become\nMarkdown links, and the terminal `answer` event is authoritative over\nconcatenated `text_delta` chunks.\n",
         "operationId": "BoldAdminWeb.Api.AskStreamController.continue_ask_2",
         "parameters": [
           {
@@ -10610,9 +9796,7 @@
           }
         },
         "summary": "Continue a library chat",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/community/comments/{id}": {
@@ -10698,9 +9882,7 @@
           }
         },
         "summary": "Delete a comment",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       },
       "patch": {
         "callbacks": {},
@@ -10800,9 +9982,7 @@
           }
         },
         "summary": "Edit a community comment",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/admin/community/posts/{id}/pinned": {
@@ -10880,9 +10060,7 @@
           }
         ],
         "summary": "Pin or unpin a community post",
-        "tags": [
-          "Admin Community"
-        ]
+        "tags": ["Admin Community"]
       }
     },
     "/api/v1/viewers/{viewer_id}/progress/{video_id}/complete": {
@@ -10963,15 +10141,13 @@
           }
         },
         "summary": "Mark video as complete",
-        "tags": [
-          "Progress"
-        ]
+        "tags": ["Progress"]
       }
     },
     "/api/v1/ai/recommendations": {
       "post": {
         "callbacks": {},
-        "description": "Get AI-powered video recommendations based on topics or learning goals.\nRecommended videos include playback_id and a fresh playback_token for signed playback (null for public playback).\nOnly public videos published before now with ready or done status are eligible.\nRequest parameters such as include_unlisted cannot override this boundary.\nReturns 403 verified_ai_route_unsupported when Require verified AI access is enabled; use unified library chat with explicit access.\n\nOptionally includes guidance text explaining why each video was recommended.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `text_delta`: Guidance text chunk\n- `recommendations`: Video list\n- `message_complete`: Complete response\n\nSet `stream=false` for a single JSON response.\n",
+        "description": "Get AI-powered video recommendations based on topics or learning goals.\nRecommended videos include playback_id and a fresh playback_token for signed playback (null for public playback).\nOnly public videos published before now with ready or done status are eligible.\nRequest parameters such as include_unlisted cannot override this boundary.\nWhen authenticated with a short-lived signed AI access token (`bat_...`), recommendations are restricted to the token's `access.answer` collections (empty `answer` returns empty recommendations with no search or LLM calls) and caller collection filters are ignored. Other credentials receive 403 verified_ai_route_unsupported when Require verified AI access is enabled.\n\nOptionally includes guidance text explaining why each video was recommended.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `text_delta`: Guidance text chunk\n- `recommendations`: Video list\n- `message_complete`: Complete response\n\nSet `stream=false` for a single JSON response.\n",
         "operationId": "BoldAdminWeb.Api.RecommendController.recommend",
         "parameters": [],
         "requestBody": {
@@ -11018,9 +10194,7 @@
           }
         },
         "summary": "Get video recommendations",
-        "tags": [
-          "AI Recommendations"
-        ]
+        "tags": ["AI Recommendations"]
       }
     },
     "/api/v1/images": {
@@ -11103,9 +10277,7 @@
           }
         },
         "summary": "Upload an image",
-        "tags": [
-          "Images"
-        ]
+        "tags": ["Images"]
       }
     },
     "/api/v1/videos/{id}/chat": {
@@ -11167,9 +10339,7 @@
           }
         },
         "summary": "Get a video's meeting chat",
-        "tags": [
-          "Videos"
-        ]
+        "tags": ["Videos"]
       }
     },
     "/api/v1/viewers": {
@@ -11232,9 +10402,7 @@
           }
         },
         "summary": "List viewers (paginated)",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "post": {
         "callbacks": {},
@@ -11305,9 +10473,7 @@
           }
         },
         "summary": "Create a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       }
     },
     "/api/v1/community/mentions": {
@@ -11377,9 +10543,7 @@
           }
         },
         "summary": "List mentions of the current viewer",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/admin/uploads/{id}/parts": {
@@ -11477,9 +10641,7 @@
           }
         ],
         "summary": "Get URLs to send parts to (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/admin/uploads/{id}": {
@@ -11546,9 +10708,7 @@
           }
         ],
         "summary": "See where an upload stands (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/admin/videos/{id}/speakers/{label}": {
@@ -11665,9 +10825,7 @@
           }
         ],
         "summary": "Correct a speaker (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/viewers/{id}": {
@@ -11725,9 +10883,7 @@
           }
         },
         "summary": "Delete a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "get": {
         "callbacks": {},
@@ -11787,9 +10943,7 @@
           }
         },
         "summary": "Get a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "patch": {
         "callbacks": {},
@@ -11880,9 +11034,7 @@
           }
         },
         "summary": "Update a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "put": {
         "callbacks": {},
@@ -11973,9 +11125,7 @@
           }
         },
         "summary": "Update a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       }
     },
     "/api/v1/mcp/connections/{request}": {
@@ -12058,9 +11208,7 @@
           }
         },
         "summary": "Approve an MCP connection request",
-        "tags": [
-          "MCP connections"
-        ]
+        "tags": ["MCP connections"]
       }
     },
     "/api/v1/viewers/{viewer_id}/progress/{video_id}": {
@@ -12127,9 +11275,7 @@
           }
         },
         "summary": "Reset progress",
-        "tags": [
-          "Progress"
-        ]
+        "tags": ["Progress"]
       },
       "get": {
         "callbacks": {},
@@ -12198,9 +11344,7 @@
           }
         },
         "summary": "Get progress for a video",
-        "tags": [
-          "Progress"
-        ]
+        "tags": ["Progress"]
       },
       "post": {
         "callbacks": {},
@@ -12310,9 +11454,7 @@
           }
         },
         "summary": "Create or update progress",
-        "tags": [
-          "Progress"
-        ]
+        "tags": ["Progress"]
       }
     },
     "/api/v1/admin/imports/{run_id}/cancel": {
@@ -12370,9 +11512,7 @@
           }
         ],
         "summary": "Cancel future import dispatch",
-        "tags": [
-          "Admin Imports"
-        ]
+        "tags": ["Admin Imports"]
       }
     },
     "/api/v1/viewers/{viewer_id}/notification-preferences": {
@@ -12434,9 +11574,7 @@
           }
         },
         "summary": "Get a viewer's notification preferences",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       },
       "patch": {
         "callbacks": {},
@@ -12527,9 +11665,7 @@
           }
         },
         "summary": "Update a viewer's notification preferences",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       }
     },
     "/api/v1/cli/logins/token": {
@@ -12583,9 +11719,7 @@
         },
         "security": [],
         "summary": "Collect a CLI sign-in",
-        "tags": [
-          "CLI sign-in"
-        ]
+        "tags": ["CLI sign-in"]
       }
     },
     "/api/v1/admin/videos/{id}/participants": {
@@ -12652,9 +11786,7 @@
           }
         ],
         "summary": "Read the tenant-sent video roster (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       },
       "put": {
         "callbacks": {},
@@ -12740,9 +11872,7 @@
           }
         ],
         "summary": "Replace the tenant-sent video roster (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/me": {
@@ -12782,9 +11912,7 @@
           }
         ],
         "summary": "Identify an API key",
-        "tags": [
-          "Identity"
-        ]
+        "tags": ["Identity"]
       }
     },
     "/api/v1/admin/viewers/{viewer_id}/session-management-exemption": {
@@ -12882,9 +12010,7 @@
           }
         ],
         "summary": "Set or clear a viewer's session-management exemption",
-        "tags": [
-          "Admin Viewers"
-        ]
+        "tags": ["Admin Viewers"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}/device-limit": {
@@ -13001,9 +12127,7 @@
           }
         ],
         "summary": "Set or clear a viewer's device-limit override by upstream user ID",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/admin/videos": {
@@ -13040,11 +12164,7 @@
             "name": "privacy",
             "required": false,
             "schema": {
-              "enum": [
-                "public",
-                "unlisted",
-                "private"
-              ],
+              "enum": ["public", "unlisted", "private"],
               "type": "string"
             }
           },
@@ -13169,9 +12289,7 @@
           }
         ],
         "summary": "List all account videos (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       },
       "post": {
         "callbacks": {},
@@ -13257,9 +12375,7 @@
           }
         ],
         "summary": "Import one video from a URL (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/admin/viewers/{viewer_id}/sessions": {
@@ -13315,9 +12431,7 @@
           }
         ],
         "summary": "List active + last-30-days revoked sessions for a viewer",
-        "tags": [
-          "Admin Auth Sessions"
-        ]
+        "tags": ["Admin Auth Sessions"]
       }
     },
     "/api/v1/admin/community/posts/{post_id}/comments": {
@@ -13415,9 +12529,7 @@
           }
         ],
         "summary": "Create a comment with import parameters",
-        "tags": [
-          "Admin Community"
-        ]
+        "tags": ["Admin Community"]
       }
     },
     "/api/v1/admin/collections/{id}/videos": {
@@ -13495,9 +12607,7 @@
           }
         ],
         "summary": "Remove videos from a collection (admin)",
-        "tags": [
-          "Admin Collections"
-        ]
+        "tags": ["Admin Collections"]
       },
       "post": {
         "callbacks": {},
@@ -13573,9 +12683,7 @@
           }
         ],
         "summary": "Add videos to a collection (admin)",
-        "tags": [
-          "Admin Collections"
-        ]
+        "tags": ["Admin Collections"]
       }
     },
     "/api/v1/admin/videos/{id}": {
@@ -13642,9 +12750,7 @@
           }
         ],
         "summary": "Delete a video (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       },
       "get": {
         "callbacks": {},
@@ -13699,9 +12805,7 @@
           }
         ],
         "summary": "Get a video's full state (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       },
       "patch": {
         "callbacks": {},
@@ -13777,9 +12881,7 @@
           }
         ],
         "summary": "Update video metadata (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/cli/logins": {
@@ -13823,9 +12925,7 @@
         },
         "security": [],
         "summary": "Start a CLI sign-in",
-        "tags": [
-          "CLI sign-in"
-        ]
+        "tags": ["CLI sign-in"]
       }
     },
     "/api/v1/search": {
@@ -13860,10 +12960,7 @@
             "required": false,
             "schema": {
               "default": "settled",
-              "enum": [
-                "preview",
-                "settled"
-              ],
+              "enum": ["preview", "settled"],
               "type": "string"
             }
           },
@@ -13882,12 +12979,7 @@
             "name": "channel",
             "required": false,
             "schema": {
-              "enum": [
-                "portal",
-                "embed",
-                "api",
-                "mcp"
-              ],
+              "enum": ["portal", "embed", "api", "mcp"],
               "type": "string"
             }
           },
@@ -14034,9 +13126,7 @@
           }
         },
         "summary": "Search public video content",
-        "tags": [
-          "Search"
-        ]
+        "tags": ["Search"]
       }
     },
     "/api/v1/ai/conversations": {
@@ -14116,15 +13206,13 @@
           }
         },
         "summary": "List all conversations for a viewer",
-        "tags": [
-          "AI Conversations"
-        ]
+        "tags": ["AI Conversations"]
       }
     },
     "/api/v1/ai/search": {
       "post": {
         "callbacks": {},
-        "description": "Returns 403 verified_ai_route_unsupported when verified AI access is required; use library chat with access.\nSemantic search across your video library with AI-synthesized results.\n\nAdmin API keys may send spoken_by (viewer UUID/external ID or array) to search\ntranscript passages by linked people, or attended_by to restrict videos by roster.\nThe viewers feature is required. Other keys sending either filter receive 403.\nUnknown viewers return 404; empty matches stay empty. Filters combine with AND\nand preserve all privacy restrictions. Missing speaker index settings return 503\nperson_filter_index_not_ready before streaming; unavailable settings return 503\nperson_filter_index_unavailable. No new member data is returned.\n\nReturns relevant transcript segments and an AI-generated summary.\nSources include a fresh playback_token for signed videos, null for public or non-playback sources.\nFaster than full chat—use this for search experiences.\nUse `search_mode: \"preview\"` for typeahead (no capture, null interaction_id).\nSettled searches return `interaction_id` in JSON and `message_complete`.\nReuse a UUID `request_id` on retries for analytics deduplication, not response replay.\nCapture is best-effort and asynchronous; it never blocks the search response.\nOptional `channel`, `client_name`, and `client_version` identify the caller for\nanalytics. They are outside retry identity; invalid values become unknown and\nnever reject the search.\nError responses omit internal provider and exception details.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `sources`: Matching transcript segments\n- `text_delta`: Synthesis text chunk\n- `message_complete`: Complete response\n\nSet `stream=false` for a single JSON response.\n",
+        "description": "When authenticated with a short-lived signed AI access token (`bat_...`), retrieval is restricted to the token's `access.answer` collections (empty `answer` returns empty results with no search or LLM calls) and caller collection filters are ignored. Other credentials receive 403 verified_ai_route_unsupported when verified AI access is required.\nSemantic search across your video library with AI-synthesized results.\n\nAdmin API keys may send spoken_by (viewer UUID/external ID or array) to search\ntranscript passages by linked people, or attended_by to restrict videos by roster.\nThe viewers feature is required. Other keys sending either filter receive 403.\nUnknown viewers return 404; empty matches stay empty. Filters combine with AND\nand preserve all privacy restrictions. Missing speaker index settings return 503\nperson_filter_index_not_ready before streaming; unavailable settings return 503\nperson_filter_index_unavailable. No new member data is returned.\n\nReturns relevant transcript segments and an AI-generated summary.\nSources include a fresh playback_token for signed videos, null for public or non-playback sources.\nFaster than full chat—use this for search experiences.\nUse `search_mode: \"preview\"` for typeahead (no capture, null interaction_id).\nSettled searches return `interaction_id` in JSON and `message_complete`.\nReuse a UUID `request_id` on retries for analytics deduplication, not response replay.\nCapture is best-effort and asynchronous; it never blocks the search response.\nOptional `channel`, `client_name`, and `client_version` identify the caller for\nanalytics. They are outside retry identity; invalid values become unknown and\nnever reject the search.\nError responses omit internal provider and exception details.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `sources`: Matching transcript segments\n- `text_delta`: Synthesis text chunk\n- `message_complete`: Complete response\n\nSet `stream=false` for a single JSON response.\n",
         "operationId": "BoldAdminWeb.Api.AiSearchController.search",
         "parameters": [],
         "requestBody": {
@@ -14191,9 +13279,7 @@
           }
         },
         "summary": "Search with AI synthesis",
-        "tags": [
-          "AI Search"
-        ]
+        "tags": ["AI Search"]
       }
     },
     "/api/v1/playlists": {
@@ -14254,9 +13340,7 @@
           }
         },
         "summary": "List playlists",
-        "tags": [
-          "Playlists"
-        ]
+        "tags": ["Playlists"]
       }
     },
     "/api/v1/community/mentions/read": {
@@ -14329,9 +13413,7 @@
           }
         },
         "summary": "Mark mentions read",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}/sessions/{id}/revoke": {
@@ -14436,9 +13518,7 @@
           }
         ],
         "summary": "Revoke a viewer session by upstream user ID",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/videos/{id}/transcript": {
@@ -14463,12 +13543,7 @@
             "required": false,
             "schema": {
               "default": "json",
-              "enum": [
-                "txt",
-                "srt",
-                "vtt",
-                "json"
-              ],
+              "enum": ["txt", "srt", "vtt", "json"],
               "type": "string"
             }
           },
@@ -14570,9 +13645,7 @@
           }
         },
         "summary": "Get a video's transcript",
-        "tags": [
-          "Videos"
-        ]
+        "tags": ["Videos"]
       }
     },
     "/api/v1/collections": {
@@ -14661,9 +13734,7 @@
           }
         },
         "summary": "List collections",
-        "tags": [
-          "Collections"
-        ]
+        "tags": ["Collections"]
       }
     },
     "/api/v1/admin/viewers/{viewer_id}/device-limit": {
@@ -14750,9 +13821,7 @@
           }
         ],
         "summary": "Set or clear a viewer's device-limit override",
-        "tags": [
-          "Admin Viewers"
-        ]
+        "tags": ["Admin Viewers"]
       }
     },
     "/api/v1/ai/messages/{id}/feedback": {
@@ -14820,9 +13889,7 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "errors"
-                  ],
+                  "required": ["errors"],
                   "type": "object"
                 }
               }
@@ -14831,9 +13898,7 @@
           }
         },
         "summary": "Remove an assistant message rating",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "post": {
         "callbacks": {},
@@ -14914,9 +13979,7 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "errors"
-                  ],
+                  "required": ["errors"],
                   "type": "object"
                 }
               }
@@ -14945,9 +14008,7 @@
                       "type": "object"
                     }
                   },
-                  "required": [
-                    "errors"
-                  ],
+                  "required": ["errors"],
                   "type": "object"
                 }
               }
@@ -14956,9 +14017,7 @@
           }
         },
         "summary": "Rate an assistant message",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/admin/auth/policy": {
@@ -14995,9 +14054,7 @@
           }
         ],
         "summary": "Get the tenant's user-tunable auth policy",
-        "tags": [
-          "Admin Auth Policy"
-        ]
+        "tags": ["Admin Auth Policy"]
       },
       "put": {
         "callbacks": {},
@@ -15053,9 +14110,7 @@
           }
         ],
         "summary": "Update the tenant's user-tunable auth policy",
-        "tags": [
-          "Admin Auth Policy"
-        ]
+        "tags": ["Admin Auth Policy"]
       }
     },
     "/api/v1/community/posts/{id}/react": {
@@ -15147,9 +14202,7 @@
           }
         },
         "summary": "Toggle reaction on a post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/community/comments/{id}/react": {
@@ -15241,15 +14294,13 @@
           }
         },
         "summary": "Toggle reaction on a comment",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/ai/voice/sessions": {
       "post": {
         "callbacks": {},
-        "description": "Returns 403 verified_ai_route_unsupported when verified AI access is required.\nExisting voice sessions are not cancelled by this policy; operators must stop them before enabling it.\nStarts a real-time spoken conversation about one accessible, published video, grounded in its transcript.\n\nExisting credentials access public videos only. Private published lessons require\na separately issued server-only key with private_video_ai permission and a customer\nserver entitlement check. Viewer IDs do not grant access. Unlisted, unpublished\nand non-ready videos return 404 for every credential, matching text chat.\n\nSend the browser's WebRTC SDP offer and apply the returned `sdp` answer as the\npeer connection's remote description. Bold chooses the model, voice, and\ninstructions, and the browser's data channel is limited to mute, unmute,\ncontext appends, and close. End the call client-side after `max_seconds`, or\nafter `idle_seconds` of silence.\n\nVoice must also be enabled in the account's AI Settings. Turning it off\nrefuses new sessions with `403 feature_disabled`. Voice, persona and limits\nare resolved when a session starts; changes do not affect a running session.\n\nThe complete instructions have a 54,000-character budget, including personality,\nviewer context and grounding rules. Transcripts that exceed the remaining space\nare sampled evenly across the whole video so the session can still name late moments.\n\nEach account has a voice-minute allowance for the UTC calendar month. Once it is\nused up, new sessions are refused with `402 voice_allowance_exceeded` and the\nday the allowance resets; sessions already running are unaffected.\nOpen calls reserve their full maximum duration. The last admitted call may\nexceed the remaining allowance; this is not an exact spending ceiling.\n\nA viewer holds one session at a time. Starting a second one for the same\nviewer is refused with `409 voice_session_limit`; end the first session, or\nwait for it to end on its own, before starting another.\nOmitted viewers share one anonymous slot per account. Unconfirmed shutdowns\nretain their slot and reservation until cleanup succeeds.\n",
+        "description": "When authenticated with a short-lived signed AI access token (`bat_...`), voice sessions are allowed for published, ready/done videos belonging to the token's `access.answer` or `access.point` collections and attributed to the token's viewer; private published lessons additionally require the issuing key's `private_video_ai` capability (`mention` and ungranted videos always return `404 video_not_found`). Other credentials receive 403 verified_ai_route_unsupported when verified AI access is required.\nExisting voice sessions are not cancelled by this policy; operators must stop them before enabling it.\nStarts a real-time spoken conversation about one accessible, published video, grounded in its transcript.\n\nExisting credentials access public videos only. Private published lessons require\na separately issued server-only key with private_video_ai permission and a customer\nserver entitlement check. Viewer IDs do not grant access. Unlisted, unpublished\nand non-ready videos return 404 for every credential, matching text chat.\n\nSend the browser's WebRTC SDP offer and apply the returned `sdp` answer as the\npeer connection's remote description. Bold chooses the model, voice, and\ninstructions, and the browser's data channel is limited to mute, unmute,\ncontext appends, and close. End the call client-side after `max_seconds`, or\nafter `idle_seconds` of silence.\n\nVoice must also be enabled in the account's AI Settings. Turning it off\nrefuses new sessions with `403 feature_disabled`. Voice, persona and limits\nare resolved when a session starts; changes do not affect a running session.\n\nThe complete instructions have a 54,000-character budget, including personality,\nviewer context and grounding rules. Transcripts that exceed the remaining space\nare sampled evenly across the whole video so the session can still name late moments.\n\nEach account has a voice-minute allowance for the UTC calendar month. Once it is\nused up, new sessions are refused with `402 voice_allowance_exceeded` and the\nday the allowance resets; sessions already running are unaffected.\nOpen calls reserve their full maximum duration. The last admitted call may\nexceed the remaining allowance; this is not an exact spending ceiling.\n\nA viewer holds one session at a time. Starting a second one for the same\nviewer is refused with `409 voice_session_limit`; end the first session, or\nwait for it to end on its own, before starting another.\nOmitted viewers share one anonymous slot per account. Unconfirmed shutdowns\nretain their slot and reservation until cleanup succeeds.\n",
         "operationId": "BoldAdminWeb.Api.VoiceController.create",
         "parameters": [],
         "requestBody": {
@@ -15356,9 +14407,7 @@
           }
         },
         "summary": "Start a voice session about a video",
-        "tags": [
-          "AI Voice"
-        ]
+        "tags": ["AI Voice"]
       }
     },
     "/api/v1/videos/latest": {
@@ -15451,9 +14500,7 @@
           }
         },
         "summary": "Get latest videos",
-        "tags": [
-          "Videos"
-        ]
+        "tags": ["Videos"]
       }
     },
     "/api/v1/cli/session": {
@@ -15493,9 +14540,7 @@
           }
         ],
         "summary": "End a CLI sign-in",
-        "tags": [
-          "CLI sign-in"
-        ]
+        "tags": ["CLI sign-in"]
       }
     },
     "/api/v1/collections/{id}": {
@@ -15566,9 +14611,7 @@
           }
         },
         "summary": "Get a collection",
-        "tags": [
-          "Collections"
-        ]
+        "tags": ["Collections"]
       }
     },
     "/api/v1/conversation-starters": {
@@ -15634,9 +14677,7 @@
           }
         },
         "summary": "Resolve conversation starters",
-        "tags": [
-          "Collections"
-        ]
+        "tags": ["Collections"]
       }
     },
     "/api/v1/admin/videos/{id}/unpublish": {
@@ -15703,9 +14744,7 @@
           }
         ],
         "summary": "Unpublish a video (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/playlists/{id}": {
@@ -15767,9 +14806,7 @@
           }
         },
         "summary": "Get a playlist",
-        "tags": [
-          "Playlists"
-        ]
+        "tags": ["Playlists"]
       }
     },
     "/api/v1/ai/videos/{id}/chat": {
@@ -15858,9 +14895,7 @@
           }
         },
         "summary": "List video chat conversations",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "post": {
         "callbacks": {},
@@ -15941,9 +14976,7 @@
           }
         },
         "summary": "Chat about a video",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}/sessions/revoke-all": {
@@ -16039,9 +15072,7 @@
           }
         ],
         "summary": "Revoke every active session for a viewer by upstream user ID",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/auth/sessions/{id}/revoke": {
@@ -16116,9 +15147,7 @@
           }
         ],
         "summary": "Self-revoke one of the authenticated viewer's sessions",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       }
     },
     "/api/v1/auth/sessions/{id}/verify": {
@@ -16183,9 +15212,7 @@
           }
         ],
         "summary": "Verify a session is still valid",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       }
     },
     "/api/v1/videos/{id}": {
@@ -16247,9 +15274,7 @@
           }
         },
         "summary": "Get a video",
-        "tags": [
-          "Videos"
-        ]
+        "tags": ["Videos"]
       }
     },
     "/api/v1/admin/videos/{id}/publish": {
@@ -16327,9 +15352,7 @@
           }
         ],
         "summary": "Publish a video (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}/session-management-exemption": {
@@ -16446,9 +15469,7 @@
           }
         ],
         "summary": "Set or clear a viewer's session-management exemption by upstream user ID",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/auth/challenges/{id}/resend": {
@@ -16564,9 +15585,90 @@
           }
         ],
         "summary": "Resend an auth challenge code",
-        "tags": [
-          "Auth Challenges"
-        ]
+        "tags": ["Auth Challenges"]
+      }
+    },
+    "/api/v1/ai/tokens": {
+      "post": {
+        "callbacks": {},
+        "description": "Issues a short-lived signed Bearer token (`bat_...`) carrying a verified viewer ID\nand explicit collection access grants (`answer`, `point`, `mention`). Requires a\nserver-only `verified_ai_access` API key — never call this from a browser.\n\nPass the returned token to a browser or mobile client so it can stream unified AI chat\ndirectly from Bold without a customer proxy server. `answer` and `point` represent\nowned collections (single-video `focus` is allowed for videos in either tier; only\n`answer` enters library-wide RAG synthesis), while `mention` represents locked offers\n(never focusable). When the issuing key has `private_video_ai`, published private\nlessons inside the token's `answer`/`point` collections may also be focused. Encoded\ntokens are capped at 3,800 bytes to stay safely within HTTP `Authorization` header\nlimits (`400 token_too_large` if exceeded). Revoking the issuing API key immediately\ninvalidates all tokens it minted.\n",
+        "operationId": "BoldAdminWeb.Api.AiAccessTokenController.create",
+        "parameters": [],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AiAccessTokenRequest"
+              }
+            }
+          },
+          "description": "Viewer identity, explicit access grants, and optional TTL",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AiAccessTokenResponse"
+                }
+              }
+            },
+            "description": "Short-lived AI access token"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Missing or invalid viewer, access, or ttl"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Server-only verified AI access key required, account inactive, or AI/viewers disabled"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Viewer not found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "One or more collections do not belong to this account"
+          }
+        },
+        "summary": "Mint a short-lived AI access token",
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/admin/imports": {
@@ -16637,9 +15739,7 @@
           }
         ],
         "summary": "List recent admin import runs",
-        "tags": [
-          "Admin Imports"
-        ]
+        "tags": ["Admin Imports"]
       },
       "post": {
         "callbacks": {},
@@ -16705,9 +15805,7 @@
           }
         ],
         "summary": "Start a YouTube import run (admin)",
-        "tags": [
-          "Admin Imports"
-        ]
+        "tags": ["Admin Imports"]
       }
     },
     "/api/v1/ai/videos/{id}/chat/{conversation_id}": {
@@ -16784,9 +15882,7 @@
           }
         },
         "summary": "Delete a video chat conversation",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "get": {
         "callbacks": {},
@@ -16855,9 +15951,7 @@
           }
         },
         "summary": "Get a video chat conversation",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "post": {
         "callbacks": {},
@@ -16947,9 +16041,7 @@
           }
         },
         "summary": "Continue a video chat conversation",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}": {
@@ -17035,9 +16127,7 @@
           }
         ],
         "summary": "Resolve an upstream user ID to a BOLD viewer",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/admin/images": {
@@ -17115,9 +16205,7 @@
           }
         ],
         "summary": "Upload an image",
-        "tags": [
-          "Admin Images"
-        ]
+        "tags": ["Admin Images"]
       }
     },
     "/api/v1/admin/collections": {
@@ -17185,9 +16273,7 @@
           }
         ],
         "summary": "Create a collection (admin)",
-        "tags": [
-          "Admin Collections"
-        ]
+        "tags": ["Admin Collections"]
       }
     },
     "/api/v1/community/posts": {
@@ -17269,9 +16355,7 @@
           }
         },
         "summary": "List community posts",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       },
       "post": {
         "callbacks": {},
@@ -17352,9 +16436,7 @@
           }
         },
         "summary": "Create a community post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/admin/community/posts": {
@@ -17432,9 +16514,7 @@
           }
         ],
         "summary": "Create a community post with import parameters",
-        "tags": [
-          "Admin Community"
-        ]
+        "tags": ["Admin Community"]
       }
     },
     "/api/v1/session-management/viewers/by-external-id/{external_id}/sessions": {
@@ -17520,9 +16600,7 @@
           }
         ],
         "summary": "List sessions for a viewer by upstream user ID",
-        "tags": [
-          "Session Management"
-        ]
+        "tags": ["Session Management"]
       }
     },
     "/api/v1/mcp/connections": {
@@ -17580,9 +16658,7 @@
           }
         },
         "summary": "Revoke a viewer's MCP connections",
-        "tags": [
-          "MCP connections"
-        ]
+        "tags": ["MCP connections"]
       },
       "get": {
         "callbacks": {},
@@ -17642,9 +16718,7 @@
           }
         },
         "summary": "List a viewer's MCP connections",
-        "tags": [
-          "MCP connections"
-        ]
+        "tags": ["MCP connections"]
       }
     },
     "/api/v1/community/posts/{id}": {
@@ -17711,9 +16785,7 @@
           }
         },
         "summary": "Delete a community post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       },
       "get": {
         "callbacks": {},
@@ -17782,9 +16854,7 @@
           }
         },
         "summary": "Get a community post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       },
       "patch": {
         "callbacks": {},
@@ -17884,9 +16954,7 @@
           }
         },
         "summary": "Update a community post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       },
       "put": {
         "callbacks": {},
@@ -17986,9 +17054,7 @@
           }
         },
         "summary": "Update a community post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/auth/sessions": {
@@ -18054,9 +17120,7 @@
           }
         ],
         "summary": "List active sessions for the authenticated viewer",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       },
       "post": {
         "callbacks": {},
@@ -18166,9 +17230,7 @@
                 "description": "Seconds to wait before requesting another verification email",
                 "required": true,
                 "schema": {
-                  "enum": [
-                    900
-                  ],
+                  "enum": [900],
                   "type": "integer"
                 },
                 "style": "simple"
@@ -18192,9 +17254,7 @@
           }
         ],
         "summary": "Create a session for the authenticated viewer's device",
-        "tags": [
-          "Auth Sessions"
-        ]
+        "tags": ["Auth Sessions"]
       }
     },
     "/api/v1/settings": {
@@ -18236,15 +17296,13 @@
           }
         },
         "summary": "Get portal settings",
-        "tags": [
-          "Settings"
-        ]
+        "tags": ["Settings"]
       }
     },
     "/api/v1/ai/chat": {
       "get": {
         "callbacks": {},
-        "description": "Retrieve paginated conversation history for library-scoped AI chat. Includes starting channel and client (assistant name); client is null for ordinary/legacy conversations or when MCP is disabled. Returns 403 verified_ai_route_unsupported when verified AI access is required. Bound conversations are always excluded from unscoped lists, including after disabling the policy. Conversations containing a focus video that the current credential cannot access are excluded.",
+        "description": "Retrieve paginated conversation history for library-scoped AI chat. Includes starting channel and client (assistant name); client is null for ordinary/legacy conversations or when MCP is disabled. When authenticated with a short-lived signed AI access token (`bat_...`), returns only the token viewer's bound conversations whose scope, focus video, and evidence still match the token's current `access` grants (no `viewer` query param required). Other credentials receive 403 verified_ai_route_unsupported when verified AI access is required. Bound conversations are always excluded from unscoped lists, including after disabling the policy. Conversations containing a focus video that the current credential cannot access are excluded.",
         "operationId": "BoldAdminWeb.Api.AskStreamController.index",
         "parameters": [
           {
@@ -18266,10 +17324,10 @@
             }
           },
           {
-            "description": "Viewer UUID or external ID",
+            "description": "Viewer UUID or external ID (inferred automatically when using a bat_ token)",
             "in": "query",
             "name": "viewer",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string"
             }
@@ -18308,13 +17366,11 @@
           }
         },
         "summary": "List library chat conversations",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       },
       "post": {
         "callbacks": {},
-        "description": "Ask questions across your entire video library.\nWhen Require verified AI access is enabled, a fresh server-only verified_ai_access key,\nresolved viewer and explicit access object are required. Viewer IDs are not entitlement proof;\nthe customer server must authorize every grant and focus. Empty access is focus-only/no library.\nConversations bind normalized grants and focus ID. Changed scope or unbound history returns\n409 ai_access_scope_changed: start a new conversation. Bound history stays protected after\ndisabling the policy. Admission errors are JSON before SSE starts. No cross-conversation memory\nis supplied to bound conversations. Existing streams may finish after policy changes.\nMCP chat credentials are accepted on this POST route and its POST continuation only.\nTheir connection supplies viewer and answer/point grants; body viewer, access, collection\nfilters and inline profile cannot override them. Mention is empty and focus is refused.\nPrivate lessons additionally require the approving key's private-video capability.\nMCP turns retain synced viewer traits and this conversation's history, but receive no\nshared viewer memory or summaries of other conversations.\nSend `focus: {video_id, current_time?}` to read that video first, then search\nthis same library pipeline on a miss, without clarification. Focus is per turn;\nomit it to drop focus. Video access uses the same credential gate as video chat.\nFocused responses include `scope` in JSON, message_complete, and stored history.\nFocus SSE adds reading/widening progress and one scope event before text.\nWith synthesize=false, focus is authorized but its LLM step is skipped.\nOptional `access` supplies per-turn answer/point/mention collection lists.\nIt is the caller's assertion, not verified viewer entitlement. Missing lists\nmean empty; empty answer skips library search, expansion and manifest loading.\nAccess overrides collection_ids and disables resource retrieval. Only answer\ncollections enter library prompts. Empty candidates or low confidence fall through to\ndata-only point/mention probes. Pointers and locked_matches follow text and\nprecede message_complete; the same arrays persist in history and JSON.\nWith synthesize=false, only answer-list evidence is returned; probes are skipped.\nConversation creation failures return a processing_failed JSON error before\nstreaming starts, including when stream=true.\nVideo sources include a fresh playback_token for signed playback; public and non-playback sources use null.\n\nThe AI searches all transcripts, finds relevant content, and synthesizes an answer with citations.\nCollection filters also restrict the library structure supplied to the AI prompts.\nAdmin keys may send spoken_by and attended_by (viewer UUID/external ID or arrays),\nrequiring the viewers feature. OR within each filter, AND between filters and existing\nrestrictions. Other keys sending either receive 403; unknown viewers return 404;\nempty linked people/rosters return no results. spoken_by searches only transcript\npassages, including mixed-speaker passages, and adds no member data to responses.\nRepeat filters each turn; history is not re-filtered. Combining either with focus\nreturns 400. Missing speaker index settings return 503 person_filter_index_not_ready\nbefore SSE; unavailable settings return 503 person_filter_index_unavailable.\nFactual name lookups use exact lexical recovery across profiles and transcripts. If factual\nretrieval is empty or weak, the response describes what the search could not find rather than asserting absence.\nUse `conversation_id` from the response to ask follow-up questions.\nJSON and `message_complete` include a turn-specific `interaction_id`.\nReuse a UUID `request_id` on retries for analytics deduplication, not response replay.\nCapture is best-effort and asynchronous; the ID is not a persistence acknowledgement.\nAnswers and clarifications also include the persisted assistant `message_id` for feedback.\nOptional `channel`, `client_name`, and `client_version` are analytics metadata,\noutside retry identity. Invalid metadata becomes unknown and never rejects AI.\nError responses omit internal provider and exception details.\n\nSet `synthesize=false` to stop after retrieval and return ordered evidence with\n`response_type: \"retrieval\"`. This mode persists the user query but no assistant\nanswer. Evidence IDs are deterministic within the ranked response, not durable\ndatabase IDs. Callers that synthesize answers elsewhere must send standalone\nfollow-up prompts because those external answers are not part of Bold's history.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `conversation_created`: Conversation record created\n- `image_analysis`: Uploaded images analyzed\n- `progress`: Pipeline stage status (e.g. \"Searching your library…\")\n- `sources`: Search results found\n- `citation_map`: Stable citation map for streamed text\n- `text_delta`: Raw answer text chunk (pre-finalization, see below)\n- `answer`: Complete finalized answer with citations and public-safe retrieval metadata\n- `message_complete`: Stream finished (carries the same finalized `content`)\n\nWith `synthesize=false`, `message_complete` is the only terminal success event.\nIt contains `response_type: \"retrieval\"`, `sources`, `confidence`, and retrieval\n`metadata`; it omits answer content, citations, and synthesis usage.\n\n**Answer finalization:** `text_delta` events stream raw model tokens. The final\nanswer text is then validated: any marker-delimited claim carrying an unknown\ncitation marker is removed (fail closed), and exact titles of cited videos are\nrewritten as Markdown links to the video's canonical portal URL. The terminal `answer` event\n(and `message_complete.content`) carry this finalized text — it is authoritative\nand is what gets persisted to the conversation. Clients MUST replace their\naccumulated `text_delta` buffer with `answer.content` on receipt; the finalized\ntext can differ from the concatenated deltas.\n\nAnswer responses include public-safe retrieval metadata: `retrieval_mode`, `degraded`,\nand `degraded_reason`. When retrieval recovers after Stage 1 exhaustion,\n`retrieval_mode` is `degraded` and `degraded_reason` is `stage1_exhausted`.\n\nSet `stream=false` for a single JSON response whose `content` is the same\nfinalized answer text, with the same retrieval metadata.\n",
+        "description": "Ask questions across your entire video library.\nWhen Require verified AI access is enabled, authenticate with either a server-only\nverified_ai_access key (sending resolved viewer and explicit access) or a short-lived\nsigned AI access token (`bat_...` from POST /api/v1/ai/tokens, which supplies viewer\nand access automatically for direct browser streaming). Viewer IDs are not entitlement proof;\nthe customer server must authorize every grant and focus. Empty access is focus-only/no library.\nConversations bind normalized grants and focus ID. Changed scope or unbound history returns\n409 ai_access_scope_changed: start a new conversation. Bound history stays protected after\ndisabling the policy. Admission errors are JSON before SSE starts. No cross-conversation memory\nis supplied to bound conversations. Existing streams may finish after policy changes.\nMCP chat credentials are accepted on this POST route and its POST continuation only.\nTheir connection supplies viewer and answer/point grants; body viewer, access, collection\nfilters and inline profile cannot override them. Mention is empty and focus is refused.\nPrivate lessons additionally require the approving key's private-video capability.\nMCP turns retain synced viewer traits and this conversation's history, but receive no\nshared viewer memory or summaries of other conversations.\nSend `focus: {video_id, current_time?}` to read that video first, then search\nthis same library pipeline on a miss, without clarification. Focus is per turn;\nomit it to drop focus. Video access uses the same credential gate as video chat.\nFocused responses include `scope` in JSON, message_complete, and stored history.\nFocus SSE adds reading/widening progress and one scope event before text.\nWith synthesize=false, focus is authorized but its LLM step is skipped.\nOptional `access` supplies per-turn answer/point/mention collection lists.\nIt is the caller's assertion, not verified viewer entitlement. Missing lists\nmean empty; empty answer skips library search, expansion and manifest loading.\nAccess overrides collection_ids and disables resource retrieval. Only answer\ncollections enter library prompts. By default (miss_only), empty candidates or low\nconfidence fall through to data-only point/mention probes; when staff enables smart\ncompanion discovery, answered turns also run parallel companion probes gated by Jev\nso high-value pointers and locked matches can accompany answers (mode off disables\nprobes). Pointers and locked_matches follow text and precede message_complete; the\nsame arrays persist in history and JSON.\nWith synthesize=false, only answer-list evidence is returned; probes are skipped.\nConversation creation failures return a processing_failed JSON error before\nstreaming starts, including when stream=true.\nVideo sources include a fresh playback_token for signed playback; public and non-playback sources use null.\n\nThe AI searches all transcripts, finds relevant content, and synthesizes an answer with citations.\nCollection filters also restrict the library structure supplied to the AI prompts.\nAdmin keys may send spoken_by and attended_by (viewer UUID/external ID or arrays),\nrequiring the viewers feature. OR within each filter, AND between filters and existing\nrestrictions. Other keys sending either receive 403; unknown viewers return 404;\nempty linked people/rosters return no results. spoken_by searches only transcript\npassages, including mixed-speaker passages, and adds no member data to responses.\nRepeat filters each turn; history is not re-filtered. Combining either with focus\nreturns 400. Missing speaker index settings return 503 person_filter_index_not_ready\nbefore SSE; unavailable settings return 503 person_filter_index_unavailable.\nFactual name lookups use exact lexical recovery across profiles and transcripts. If factual\nretrieval is empty or weak, the response describes what the search could not find rather than asserting absence.\nUse `conversation_id` from the response to ask follow-up questions.\nJSON and `message_complete` include a turn-specific `interaction_id`.\nReuse a UUID `request_id` on retries for analytics deduplication, not response replay.\nCapture is best-effort and asynchronous; the ID is not a persistence acknowledgement.\nAnswers and clarifications also include the persisted assistant `message_id` for feedback.\nOptional `channel`, `client_name`, and `client_version` are analytics metadata,\noutside retry identity. Invalid metadata becomes unknown and never rejects AI.\nError responses omit internal provider and exception details.\n\nSet `synthesize=false` to stop after retrieval and return ordered evidence with\n`response_type: \"retrieval\"`. This mode persists the user query but no assistant\nanswer. Evidence IDs are deterministic within the ranked response, not durable\ndatabase IDs. Callers that synthesize answers elsewhere must send standalone\nfollow-up prompts because those external answers are not part of Bold's history.\n\n**Streaming (default):** Returns SSE events:\n- `message_start`: Stream started\n- `conversation_created`: Conversation record created\n- `image_analysis`: Uploaded images analyzed\n- `progress`: Pipeline stage status (e.g. \"Searching your library…\")\n- `sources`: Search results found\n- `citation_map`: Stable citation map for streamed text\n- `text_delta`: Raw answer text chunk (pre-finalization, see below)\n- `answer`: Complete finalized answer with citations and public-safe retrieval metadata\n- `message_complete`: Stream finished (carries the same finalized `content`)\n\nWith `synthesize=false`, `message_complete` is the only terminal success event.\nIt contains `response_type: \"retrieval\"`, `sources`, `confidence`, and retrieval\n`metadata`; it omits answer content, citations, and synthesis usage.\n\n**Answer finalization:** `text_delta` events stream raw model tokens. The final\nanswer text is then validated: any marker-delimited claim carrying an unknown\ncitation marker is removed (fail closed), and exact titles of cited videos are\nrewritten as Markdown links to the video's canonical portal URL. The terminal `answer` event\n(and `message_complete.content`) carry this finalized text — it is authoritative\nand is what gets persisted to the conversation. Clients MUST replace their\naccumulated `text_delta` buffer with `answer.content` on receipt; the finalized\ntext can differ from the concatenated deltas.\n\nAnswer responses include public-safe retrieval metadata: `retrieval_mode`, `degraded`,\nand `degraded_reason`. When retrieval recovers after Stage 1 exhaustion,\n`retrieval_mode` is `degraded` and `degraded_reason` is `stage1_exhausted`.\n\nSet `stream=false` for a single JSON response whose `content` is the same\nfinalized answer text, with the same retrieval metadata.\n",
         "operationId": "BoldAdminWeb.Api.AskStreamController.ask",
         "parameters": [
           {
@@ -18406,9 +17462,7 @@
           }
         },
         "summary": "Chat with your video library",
-        "tags": [
-          "AI Chat"
-        ]
+        "tags": ["AI Chat"]
       }
     },
     "/api/v1/viewers/lookup": {
@@ -18489,9 +17543,7 @@
           }
         },
         "summary": "Look up a viewer",
-        "tags": [
-          "Viewers"
-        ]
+        "tags": ["Viewers"]
       }
     },
     "/api/v1/community/posts/{post_id}/comments": {
@@ -18593,9 +17645,7 @@
           }
         },
         "summary": "Create a comment on a post",
-        "tags": [
-          "Community"
-        ]
+        "tags": ["Community"]
       }
     },
     "/api/v1/admin/community/comments/{id}": {
@@ -18683,9 +17733,7 @@
           }
         ],
         "summary": "Repair an imported community comment",
-        "tags": [
-          "Admin Community"
-        ]
+        "tags": ["Admin Community"]
       }
     },
     "/api/v1/admin/videos/{id}/speakers": {
@@ -18752,9 +17800,7 @@
           }
         ],
         "summary": "Read speakers and private member links (admin)",
-        "tags": [
-          "Admin Videos"
-        ]
+        "tags": ["Admin Videos"]
       }
     },
     "/api/v1/admin/community/posts/{id}": {
@@ -18842,9 +17888,7 @@
           }
         ],
         "summary": "Repair an imported community post",
-        "tags": [
-          "Admin Community"
-        ]
+        "tags": ["Admin Community"]
       }
     },
     "/api/v1/admin/imports/{run_id}": {
@@ -18935,9 +17979,7 @@
           }
         ],
         "summary": "Get import run and per-video results",
-        "tags": [
-          "Admin Imports"
-        ]
+        "tags": ["Admin Imports"]
       }
     }
   },

@@ -1,0 +1,318 @@
+---
+title: Gated AI & Entitlements
+description: Ship entitled browser-direct AI chat, search, recommendations, and voice without moving billing into Bold or running an SSE proxy
+updated_at: "2026-12-08"
+---
+
+Ship entitled AI chat, search, recommendations, and voice in an afternoon — **without moving billing into Bold** and **without hosting an SSE proxy server**.
+
+## How it works
+
+Bold never touches your payments, Stripe webhooks, or subscription database. **Your backend stays the single source of truth for who owns what.**
+
+```text
+Browser / Mobile App           Your Backend (~15 lines)             Bold API
+        │                                │                              │
+        │── GET /api/bold-token ────────▶│                              │
+        │   (authenticated session)      │  check viewer's courses      │
+        │                                │  & membership                │
+        │                                │── POST /api/v1/ai/tokens ───▶│
+        │                                │   (server key + viewer       │
+        │                                │    + access)                 │
+        │                                │◀── { token: "bat_...",       │
+        │◀── { token, expiresAt } ───────│      expires_at } ───────────│
+        │                                │                              │
+        │── POST /api/v1/ai/chat (Authorization: Bearer bat_...) ──────▶│
+        │                                │   verifies signature, TTL &  │
+        │                                │   issuing key; enforces      │
+        │                                │   viewer & access            │
+        │◀── Direct SSE stream (text_delta, scope, pointers, ───────────│
+        │       locked_matches)                                         │
+```
+
+1. **Your backend** authenticates the signed-in member, looks up which Bold collection UUIDs they are entitled to, and calls `POST /api/v1/ai/tokens` (or `bold.ai.createAccessToken(...)`) with your **server-only `verified_ai_access` API key**.
+2. Bold returns a short-lived signed Bearer token (`bat_...`, default TTL 30 minutes).
+3. **Your frontend** passes `Authorization: Bearer bat_...` directly to Bold (or hands a `getAccessToken` callback to `@boldvideo/bold-js` 3.6.0+) for streaming chat, history, search, recommendations, and voice. Zero SSE proxying, zero serverless streaming timeouts, zero billing syncs.
+
+## Visibility in a headless platform
+
+<Callout title="Listed does not mean public on the open internet">
+  In Bold, **Listed** (`privacy_level: "public"` in the API) means **visible inside your application's catalog and AI**. Put paid course and membership videos here — the `access` grant inside each viewer's `bat_` token controls which collections they can query.
+</Callout>
+
+| Label in Bold | API `privacy_level` | What it means for a paywalled portal |
+|---------------|---------------------|--------------------------------------|
+| **Listed** | `public` | Available inside your universe (lists, search, RAG, `access` grants). Put paid course and membership videos here — `access` controls which viewers can query which collections. |
+| **Unlisted** | `unlisted` | Direct-link only. Excluded from listings, search, and AI. |
+| **Private** | `private` | Hidden / draft (excluded from library RAG). Published private lessons can only be focused or voice-chatted if your issuing server key also has `private_video_ai: true` *and* the lesson belongs to the viewer's granted `answer` or `point` collections. |
+
+## The `access` object: `answer`, `point`, and `mention`
+
+Every `bat_` token carries an explicit `access` object with three graduated tiers. Strongest membership wins per collection and video (`answer > point > mention`):
+
+| Tier | Shape (REST API / SDK) | What Bold does | Focus / Voice allowed? |
+|------|------------------------|----------------|------------------------|
+| **`answer`** | `["col-uuid", ...]` | Full library RAG synthesis + citations, AI search, and recommendations. | Yes |
+| **`point`** | `["col-uuid", ...]` | Owned content where Bold **does not** run library-wide synthesis — instead returns up to 2 clickable video links + timestamped moments. | Yes (chat/voice with one lesson at a time) |
+| **`mention`** | REST: `[{ "collection_id": "col-uuid", "offer": "pro" }]`<br />SDK: `[{ collectionId: "col-uuid", offer: "pro" }]` | Locked / unowned content. Transcript text **never** enters an LLM. Returns only `{ offer, collection_ids, video_count, titles }` (up to 3 titles, no excerpts/URLs/prices) for your upgrade CTA. | **Never** (`404 video_not_found`) |
+
+- Sending `access: {}` grants **no** library retrieval (`answer: []`, `point: []`, `mention: []`).
+- Every collection UUID is validated at mint time — typos or foreign-tenant IDs fail immediately with `422 collection_not_found`.
+- Encoded tokens are capped at **3,800 bytes** (safely under HTTP 4KB header limits; ~150 collections). Exceeding this returns `400 token_too_large`.
+
+### Example: Courses + Membership
+
+Suppose you sell individual courses and an all-access membership (which includes Q&A archives and podcasts):
+
+**Course-only buyer (owns Foundations, not Pro Membership):**
+
+```json
+{
+  "viewer": "user_4821",
+  "access": {
+    "answer": [],
+    "point": ["11111111-1111-4111-8111-111111111111"],
+    "mention": [
+      {
+        "collection_id": "22222222-2222-4222-8222-222222222222",
+        "offer": "pro-membership"
+      }
+    ]
+  },
+  "ttl": 1800
+}
+```
+
+If you want course-only buyers to get full RAG synthesis across their owned course, put their course UUID in `answer` instead of `point`.
+
+**Pro Membership subscriber:**
+
+```json
+{
+  "viewer": "user_4821",
+  "access": {
+    "answer": [
+      "11111111-1111-4111-8111-111111111111",
+      "22222222-2222-4222-8222-222222222222"
+    ],
+    "point": [],
+    "mention": []
+  },
+  "ttl": 1800
+}
+```
+
+## Step 1: Mint a short-lived token on your backend
+
+Keep `BOLD_VERIFIED_AI_KEY` strictly on your server (never in `NEXT_PUBLIC_*` or browser bundles). Make sure the viewer already exists in Bold (via `POST /api/v1/viewers` using your user's `external_id`).
+
+### Next.js App Router with `@boldvideo/bold-js`
+
+```typescript title="app/api/bold-token/route.ts"
+import { NextResponse } from "next/server";
+import { createClient } from "@boldvideo/bold-js";
+import { getSessionUser, getBoldAccessForUser } from "@/lib/auth";
+
+const bold = createClient(process.env.BOLD_VERIFIED_AI_KEY!);
+
+export async function POST() {
+  const user = await getSessionUser();
+  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+
+  const access = await getBoldAccessForUser(user.id);
+  const minted = await bold.ai.createAccessToken({
+    viewer: user.id,
+    access,
+    ttlSeconds: 1800,
+  });
+
+  return NextResponse.json(minted, {
+    headers: {
+      "Cache-Control": "private, no-store",
+      "Referrer-Policy": "no-referrer",
+    },
+  });
+}
+```
+
+### Express / Node (raw HTTP)
+
+```javascript
+app.post("/api/bold-token", requireAuth, async (req, res) => {
+  const access = await getBoldAccessForUser(req.user.id);
+
+  const upstream = await fetch("https://app.boldvideo.io/api/v1/ai/tokens", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${process.env.BOLD_VERIFIED_AI_KEY}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ viewer: req.user.id, access, ttl: 1800 }),
+  });
+
+  if (!upstream.ok) return res.status(502).json({ error: "Token mint failed" });
+  res
+    .set("Cache-Control", "private, no-store")
+    .set("Referrer-Policy", "no-referrer")
+    .json(await upstream.json());
+});
+```
+
+### Ruby / Rails
+
+```ruby
+class BoldTokensController < ApplicationController
+  before_action :authenticate_user!
+
+  def create
+    res = HTTP
+      .auth("Bearer #{ENV.fetch('BOLD_VERIFIED_AI_KEY')}")
+      .post("https://app.boldvideo.io/api/v1/ai/tokens", json: {
+        viewer: current_user.id.to_s,
+        access: BoldEntitlements.for(current_user),
+        ttl: 1800
+      })
+
+    response.set_header("Cache-Control", "private, no-store")
+    response.set_header("Referrer-Policy", "no-referrer")
+    render json: res.parse, status: res.status.success? ? :ok : :bad_gateway
+  end
+end
+```
+
+## Step 2: Stream directly from your frontend
+
+### With `@boldvideo/bold-js` (3.6.0+)
+
+Create a token-backed client with `getAccessToken`. The SDK caches the token in memory, deduplicates concurrent mint requests, refreshes proactively before expiry, and retries once on `401`.
+
+```typescript
+import { createClient, isAccessScopeChangedError } from "@boldvideo/bold-js";
+
+const bold = createClient({
+  getAccessToken: async () => {
+    const res = await fetch("/api/bold-token", { method: "POST" });
+    if (!res.ok) throw new Error(`Token mint failed (${res.status})`);
+    return res.json(); // accepts { token, expiresAt } or { token, expires_at }
+  },
+});
+
+const stream = await bold.ai.chat({
+  prompt: "How should I structure my pricing tiers?",
+  focus: { videoId: currentVideoId, currentTime: Math.floor(player.currentTime) },
+});
+
+for await (const event of stream) {
+  if (event.type === "text_delta") appendToAnswer(event.delta);
+  if (event.type === "message_complete") {
+    replaceAnswer(event.content); // apply finalized answer content
+    renderPointers(event.pointers);
+    renderUpgradePrompts(event.lockedMatches);
+  }
+}
+```
+
+### Raw `fetch` (without the SDK)
+
+Pass the `bat_...` token directly as `Authorization: Bearer bat_...`. Bold extracts `viewer` and `access` from the token — **do not send `viewer` or `access` in the body or query string.**
+
+```typescript
+const { token } = await fetch("/api/bold-token", { method: "POST" }).then((r) =>
+  r.json(),
+);
+
+const res = await fetch("https://app.boldvideo.io/api/v1/ai/chat", {
+  method: "POST",
+  headers: {
+    Authorization: `Bearer ${token}`,
+    "Content-Type": "application/json",
+    Accept: "text/event-stream",
+  },
+  body: JSON.stringify({
+    prompt: "How should I structure my pricing tiers?",
+    focus: {
+      video_id: currentVideoId,
+      current_time: Math.floor(player.currentTime),
+    },
+    stream: true,
+  }),
+});
+```
+
+### Everything your `bat_` token unlocks
+
+| Action | Endpoint | Notes |
+|--------|----------|-------|
+| Start chat | `POST /api/v1/ai/chat` | Supports optional `focus: { video_id, current_time }` |
+| Continue chat | `POST /api/v1/ai/chat/:id` | Same `bat_` token; no `viewer`/`access` in body |
+| List conversations | `GET /api/v1/ai/chat` | Returns only this viewer's bound conversations still valid for the token's current grants |
+| Read history | `GET /api/v1/ai/chat/:id` | No `?viewer=` or `?access=` needed (pass `?focus={"video_id":"..."}` only if focus-bound) |
+| Delete conversation | `DELETE /api/v1/ai/chat/:id` | Same clean auth |
+| AI Search | `POST /api/v1/ai/search` | Restricted to `access.answer` (empty `answer` → empty results) |
+| AI Recommendations | `POST /api/v1/ai/recommendations` | Restricted to `access.answer` (empty `answer` → empty results) |
+| Voice Session | `POST /api/v1/ai/voice/sessions` | Allowed for owned `answer`/`point` videos; attributed to the token viewer |
+
+All other endpoints (including `POST /api/v1/ai/tokens`, admin routes, and viewer management) reject `bat_` tokens with `401 Unauthorized`.
+
+## Step 3: Render `pointers` and `locked_matches` in your UI
+
+Bold never injects canned sales copy into the AI's answer text. Instead, `message_complete` (SSE), JSON responses, and persisted history include two structured arrays:
+
+```json
+{
+  "scope": {
+    "answered_from": "none",
+    "widened_from": "focus",
+    "reason": "not_covered",
+    "focus": { "video_id": "...", "title": "Lesson 3 · Foundations" }
+  },
+  "pointers": [
+    {
+      "video_id": "...",
+      "title": "Lesson 9 · Pricing Walkthrough",
+      "collection_id": "11111111-1111-4111-8111-111111111111",
+      "canonical_url": "https://portal.example.com/v/lesson-9",
+      "moments": [
+        {
+          "timestamp": 860,
+          "timestamp_end": 945,
+          "timestamp_url": "https://portal.example.com/v/lesson-9?t=860"
+        }
+      ]
+    }
+  ],
+  "locked_matches": [
+    {
+      "offer": "pro-membership",
+      "collection_ids": ["22222222-2222-4222-8222-222222222222"],
+      "video_count": 4,
+      "titles": [
+        "Enterprise Pricing Q&A",
+        "Handling Procurement Pushback",
+        "Annual Upgrades"
+      ]
+    }
+  ]
+}
+```
+
+Map the opaque `offer` key to your own upgrade copy and checkout URL:
+
+```typescript
+const OFFERS: Record<string, { label: string; href: string }> = {
+  "pro-membership": { label: "Unlock Pro Membership", href: "/upgrade/pro" },
+};
+```
+
+## Lifecycle: refresh, upgrades, sign-out & revocation
+
+- **Proactive refresh:** If using `@boldvideo/bold-js`, refresh is automatic. Otherwise cache `{ token, expires_at }` in memory and re-mint ~2 minutes before expiry (or on `401`).
+- **Upgrades:** After a successful checkout in your app, call `await bold.ai.refreshAccessToken()` (or hit `/api/bold-token` immediately) — new collections work on the next request.
+- **Sign-out / account switch:** Call `bold.ai.clearAccessToken()` so the previous user's cached token is dropped immediately.
+- **Scope changes (`409 ai_access_scope_changed`):** Conversations are cryptographically bound to the viewer's grants and focus. If a member's access changes (upgrade or downgrade) and they try to continue an old thread, Bold returns `409 ai_access_scope_changed`. Check with `isAccessScopeChangedError(err)` and start a new conversation with the fresh token.
+- **Emergency kill-switch:** Revoking the issuing `verified_ai_access` API key in Bold immediately invalidates every active `bat_` token it minted.
+- **Locking down your account:** Build and verify `bat_` tokens across web and mobile first. Once every client is migrated, stop any existing voice sessions admitted under old credentials, then contact Bold to enable **Require verified AI access** on your account so browser API keys and unscoped side routes fail closed with `403`.
+
+## Using the same contract with MCP Connect
+
+If your members connect their account to Claude or ChatGPT through **Bold MCP Connect**, your backend returns the **exact same** `{ viewer, access: { answer, point, mention } }` shape during connection approval and on Bold's signed token-refresh callback. One entitlement function on your backend powers Web, Mobile, Voice, and MCP.
