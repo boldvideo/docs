@@ -11,10 +11,10 @@ Open questions and decisions from the 2026-07-10 docs rewrite. Everything below 
 
 Decision taken: yes, we mark plan-gated features inline with a `<Callout title="Plan availability">`. Marked so far, based on boldvideo.com/pricing:
 
-- Library-wide AI Coach / AMA → "Growth and Enterprise" (guides/ai-features, sdk/ai-methods)
-- Same-voice translation → "Growth and Enterprise" (guides/transcripts-chapters)
-- White-label portal → "Growth and Enterprise" (guides/portal)
-- Engagement analytics → "Growth and Enterprise" (guides/dashboard)
+- Library-wide AI Coach / AMA → every plan: Membership, Program and Academy (guides/ai-features, sdk/ai-methods)
+- Same-voice translation → Program and Academy (guides/transcripts-chapters)
+- White-label portal → every plan (guides/portal)
+- Engagement analytics → Program and Academy (guides/dashboard)
 - Session management → vague "check your plan" wording (sdk/session-management) because the pricing page doesn't state a tier. Confirm which plans include it.
 
 Also confirm: do we want plan names in docs at all, or a neutral "on higher plans" phrasing that survives pricing changes? Current copy names the plans.

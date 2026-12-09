@@ -1,7 +1,7 @@
 ---
 title: AI Methods
 description: Chat, semantic search, recommendations, and browser-direct AI access tokens, grounded in your videos
-updated_at: "2026-12-08"
+updated_at: "2026-12-09"
 ---
 
 The `ai` namespace is how your app talks to Bold's AI. Chat, search, and recommendations stream by default (see [Streaming](/sdk/streaming)) and accept `stream: false` for plain JSON. Conversation history methods return JSON.
@@ -59,7 +59,7 @@ const stream = await bold.ai.chat({
 | `signal` | `AbortSignal` | - | Cancel the request and response body |
 
 <Callout title="Plan availability">
-  Library-wide chat (no `videoId`) is the AI Coach, available on Growth and Enterprise plans. Video-scoped chat works on every plan.
+  Library-wide chat (no `videoId`) is the AI Coach, available on every plan: Membership, Program and Academy. Video-scoped chat works on every plan too.
 </Callout>
 
 ## Stopping an answer
