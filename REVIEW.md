@@ -13,7 +13,7 @@ Decision taken: yes, we mark plan-gated features inline with a `<Callout title="
 
 - Library-wide AI Coach / AMA → every plan: Membership, Program and Academy (guides/ai-features, sdk/ai-methods)
 - Same-voice translation → Program and Academy (guides/transcripts-chapters)
-- White-label portal → every plan (guides/portal)
+- Branded portal (name, logo, colors) → every plan (guides/portal). Open: the hosted portal shows a "Powered by Bold" link with no setting to remove it. Decide whether removing it is a plan feature, then say so here.
 - Engagement analytics → Program and Academy (guides/dashboard)
 - Session management → vague "check your plan" wording (sdk/session-management) because the pricing page doesn't state a tier. Confirm which plans include it.
 
