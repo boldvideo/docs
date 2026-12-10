@@ -2226,6 +2226,19 @@
         "title": "AdminCommunityPostPin",
         "type": "object"
       },
+      "AdminVideoThumbnailUpload": {
+        "description": "An image to use as the thumbnail",
+        "properties": {
+          "file": {
+            "description": "JPEG, PNG or WebP, at most 10 MB. The format is read from the file's bytes; the declared content type is ignored.",
+            "format": "binary",
+            "type": "string"
+          }
+        },
+        "required": ["file"],
+        "title": "AdminVideoThumbnailUpload",
+        "type": "object"
+      },
       "SessionManagementRevokeSessionResponse": {
         "properties": {
           "ok": {
@@ -5198,6 +5211,15 @@
             "format": "date-time",
             "type": "string"
           },
+          "focus_video": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConversationVideoContext"
+              }
+            ],
+            "description": "First user turn's focus video when the conversation started beside a video, null otherwise.",
+            "nullable": true
+          },
           "message_count": {
             "type": "integer"
           },
@@ -5620,6 +5642,20 @@
         },
         "required": ["valid"],
         "title": "VerifyAuthSessionResponse",
+        "type": "object"
+      },
+      "AdminVideoThumbnailFrame": {
+        "additionalProperties": false,
+        "description": "A frame of the video to use as the thumbnail",
+        "properties": {
+          "time": {
+            "description": "Seconds from the start; times past the end use the last frame",
+            "minimum": 0,
+            "type": "number"
+          }
+        },
+        "required": ["time"],
+        "title": "AdminVideoThumbnailFrame",
         "type": "object"
       },
       "ProgressListResponse": {
@@ -7622,6 +7658,10 @@
             "description": "UTC creation timestamp",
             "type": "string"
           },
+          "custom_thumbnail": {
+            "description": "True when an uploaded image or picked frame replaces the automatic thumbnail",
+            "type": "boolean"
+          },
           "duration": {
             "description": "Duration in seconds",
             "nullable": true,
@@ -7706,6 +7746,11 @@
             },
             "type": "array"
           },
+          "thumbnail": {
+            "description": "Thumbnail image URL: the chosen image, else the automatic frame Mux renders; null while no frame is available",
+            "nullable": true,
+            "type": "string"
+          },
           "title": {
             "nullable": true,
             "type": "string"
@@ -7733,6 +7778,8 @@
           "collections",
           "video_type",
           "duration",
+          "thumbnail",
+          "custom_thumbnail",
           "import_source",
           "external_id",
           "created_at",
@@ -13282,6 +13329,174 @@
         "tags": ["AI Search"]
       }
     },
+    "/api/v1/admin/videos/{id}/thumbnail": {
+      "delete": {
+        "callbacks": {},
+        "description": "Removes an uploaded image or picked frame, so the thumbnail is the frame Mux renders. Queues search sync.",
+        "operationId": "BoldAdminWeb.Api.Admin.VideoController.reset_thumbnail",
+        "parameters": [
+          {
+            "description": "Video UUID, hashid or slug",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVideoResponse"
+                }
+              }
+            },
+            "description": "Video with its automatic thumbnail"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Video not found"
+          }
+        },
+        "security": [
+          {
+            "admin_api_token": []
+          }
+        ],
+        "summary": "Use the automatic thumbnail (admin)",
+        "tags": ["Admin Videos"]
+      },
+      "put": {
+        "callbacks": {},
+        "description": "Send a multipart `file` (JPEG, PNG or WebP, at most 10 MB) to use an image, or JSON `{\"time\": seconds}` to use that frame of the video. The image format is read from the file's bytes. A frame needs a video Mux has finished processing. Returns the video with its new `thumbnail` URL. Queues search sync.",
+        "operationId": "BoldAdminWeb.Api.Admin.VideoController.thumbnail",
+        "parameters": [
+          {
+            "description": "Video UUID, hashid or slug",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminVideoThumbnailFrame"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/AdminVideoThumbnailUpload"
+              }
+            }
+          },
+          "description": "An image file, or a time in seconds",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminVideoResponse"
+                }
+              }
+            },
+            "description": "Video with its new thumbnail"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Neither a file nor a valid time"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Video not found"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "File larger than 10 MB"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "Not a JPEG, PNG or WebP image"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminErrorResponse"
+                }
+              }
+            },
+            "description": "No frame available, or the image could not be stored"
+          }
+        },
+        "security": [
+          {
+            "admin_api_token": []
+          }
+        ],
+        "summary": "Set a video's thumbnail (admin)",
+        "tags": ["Admin Videos"]
+      }
+    },
     "/api/v1/playlists": {
       "get": {
         "callbacks": {},
@@ -15743,7 +15958,7 @@
       },
       "post": {
         "callbacks": {},
-        "description": "Imports a playlist, channel or single video using the existing importer. Active retries of the same trimmed source URL return the existing run without changing its options. Managed YouTube installations require Mission Control preflight and return 422; this endpoint never bypasses preflight or accepts cookies. Requires X-Bold-Admin-Api-Key; tenant keys are rejected.",
+        "description": "Imports a playlist, channel or single video using the existing importer. Active retries of the same trimmed source URL return the existing run without changing its options. This endpoint does not accept cookies. Requires X-Bold-Admin-Api-Key; tenant keys are rejected.",
         "operationId": "BoldAdminWeb.Api.Admin.ImportController.create",
         "parameters": [],
         "requestBody": {
@@ -15796,7 +16011,7 @@
                 }
               }
             },
-            "description": "Invalid input or preflight required"
+            "description": "Invalid input"
           }
         },
         "security": [
@@ -17302,7 +17517,7 @@
     "/api/v1/ai/chat": {
       "get": {
         "callbacks": {},
-        "description": "Retrieve paginated conversation history for library-scoped AI chat. Includes starting channel and client (assistant name); client is null for ordinary/legacy conversations or when MCP is disabled. When authenticated with a short-lived signed AI access token (`bat_...`), returns only the token viewer's bound conversations whose scope, focus video, and evidence still match the token's current `access` grants (no `viewer` query param required). Other credentials receive 403 verified_ai_route_unsupported when verified AI access is required. Bound conversations are always excluded from unscoped lists, including after disabling the policy. Conversations containing a focus video that the current credential cannot access are excluded.",
+        "description": "Retrieve paginated conversation history for library-scoped AI chat. Includes starting channel, client (assistant name; null for ordinary/legacy conversations or when MCP is disabled), and focus_video (the first user turn's focus video when the conversation started beside a video, or null). When authenticated with a short-lived signed AI access token (`bat_...`), returns only the token viewer's bound conversations whose scope, focus video, and evidence still match the token's current `access` grants (no `viewer` query param required). Other credentials receive 403 verified_ai_route_unsupported when verified AI access is required. Bound conversations are always excluded from unscoped lists, including after disabling the policy. Conversations containing a focus video that the current credential cannot access are excluded.",
         "operationId": "BoldAdminWeb.Api.AskStreamController.index",
         "parameters": [
           {
