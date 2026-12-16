@@ -15,8 +15,9 @@ stable external ID based on a verified identity provider and subject. The
 example assumes your backend already verified the Google sign-in.
 
 ```typescript
+const externalId = `google:${claims.sub}`;
 const { data: viewer } = await bold.viewers.findOrCreate({
-  externalId: `google:${claims.sub}`,
+  externalId,
   name: claims.name || 'Member',
   email: claims.email,
   displayName: claims.given_name,
@@ -37,7 +38,7 @@ Both require a name. Only `findOrCreate` requires an external ID.
 
 ```typescript
 // Fetch without creating. An absent viewer returns 404.
-const existing = await bold.viewers.lookup({ externalId: viewer.externalId! });
+const existing = await bold.viewers.lookup({ externalId });
 
 // Update deliberately. Supplying traits replaces the existing map.
 await bold.viewers.update(viewer.id, { traits: { plan: 'enterprise' } });
@@ -115,6 +116,14 @@ await bold.viewers.resetProgress(viewer.id, videoId);
 
 Reset resolves to `undefined`. Reading, completing or resetting a missing
 record returns 404. Save a position to create a fresh record.
+
+<Callout type="warn">
+  Completion and reset affect the current record for a viewer and video. The
+  SDK sends each command once. Serialize writes for that pair on your backend.
+  If a request times out, read the current progress and confirm the viewer's
+  intent before retrying. Another device may already have saved a new position
+  that a delayed command could complete or delete.
+</Callout>
 
 ## Viewer memory
 
