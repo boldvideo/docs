@@ -1,7 +1,7 @@
 ---
 title: Types
 description: TypeScript types exported by @boldvideo/bold-js
-updated_at: "2026-12-08"
+updated_at: "2026-12-16"
 ---
 
 Everything is typed, and every type is exported. Import what you need:
@@ -19,9 +19,13 @@ import type {
 
 Your editor's go-to-definition on any type gives you the authoritative, always-current shape. The list below is a map, not a mirror.
 
+## Client and requests
+
+`ClientOptions`, `RequestOptions`, `BoldClient`. The [server request options](/sdk#client-options) control timeouts, redirects and cancellation.
+
 ## Content
 
-`Video`, `VideoAttachment`, `VideoDownloadUrls`, `VideoSubtitles`, `VideoTranscript`, `VideoMetadata`, `Playlist`, `ListVideosOptions`, `ListVideosLatestOptions`, `ListVideosIndexOptions`
+`Video`, `VideoAttachment`, `VideoDownloadUrls`, `VideoSubtitles`, `VideoTranscript`, `TranscriptVttResult`, `VideoMetadata`, `Playlist`, `ListVideosOptions`, `ListVideosLatestOptions`, `ListVideosIndexOptions`
 
 ## Settings & portal
 
@@ -33,7 +37,7 @@ Your editor's go-to-definition on any type gives you the authoritative, always-c
 
 ## Viewers & progress
 
-`Viewer`, `CreateViewerData`, `UpdateViewerData`, `ViewerLookupParams`, `ViewerProgress`, `SaveProgressData`, `ListProgressOptions`, `ProgressListMeta`
+`Viewer`, `CreateViewerData`, `FindOrCreateViewerData`, `UpdateViewerData`, `ViewerLookupParams`, `ListViewersOptions`, `ViewerListMeta`, `ViewerProgress`, `SaveProgressData`, `SaveProgressResult`, `ListProgressOptions`, `ProgressListMeta`
 
 ## Community
 

@@ -1,7 +1,7 @@
 ---
 title: SDK Overview
 description: "@boldvideo/bold-js: the typed JavaScript client for the Bold API"
-updated_at: "2026-07-10"
+updated_at: "2026-12-16"
 ---
 
 `@boldvideo/bold-js` is Bold's official TypeScript/JavaScript SDK. It wraps the [REST API](/api) with typed methods, handles SSE streaming for AI features, and works in Node.js and the browser. Keep your API key server-side (see [Authentication](/api/authentication)).
@@ -34,18 +34,39 @@ Get your API key under [Settings → Developer](https://app.boldvideo.io/setting
 ## Client options
 
 ```typescript
-const bold = createClient('your-api-key', {
-  baseURL: 'https://custom-endpoint.example.com', // optional
-  debug: true,                                    // optional
-  headers: { 'X-Custom': 'value' }                // optional
+const bold = createClient(process.env.BOLD_API_KEY!, {
+  timeout: 8000,
+  maxRedirects: 0,
 });
+
+// In a server route, cancel this call when the incoming request is aborted.
+const video = await bold.videos.get('video-id', { signal: request.signal });
 ```
 
 | Option | Type | Description |
 |--------|------|-------------|
 | `baseURL` | `string` | Custom API endpoint |
-| `debug` | `boolean` | Enable debug logging |
+| `timeout` | `number` | Milliseconds per HTTP request. Zero disables the timeout. |
+| `maxRedirects` | `number` | Redirect limit in Node.js. Set to zero to reject redirects. |
+| `signal` | `AbortSignal` | Cancel requests that share this signal. |
+| `debug` | `boolean` | Print legacy analytics event names only. Off by default. |
 | `headers` | `Record<string, string>` | Additional HTTP headers |
+
+From version 3.7.0, you can override `timeout`, `maxRedirects` and `signal` on any
+[video](/sdk/videos) or [viewer](/sdk/viewers) method with a final `RequestOptions`
+argument. Pass `undefined` for unused filters, as in
+`bold.viewers.list(undefined, { signal })`. A timeout applies to each request
+in a multi-step sign-in. One signal can cancel the whole operation.
+AI streaming uses the [AI methods' own cancellation options](/sdk/ai-methods).
+
+### Handling errors safely
+
+Upgrade to 3.7.0 or later to keep failed requests out of SDK logs. Earlier versions
+could print authorization headers on failed lookups. Calls still reject on HTTP
+errors. For viewer requests, check `error instanceof ViewerAPIError` and read
+`error.status`. For video requests, check the HTTP error's `response.status`
+when a response exists. Log only the status and a fixed operation name.
+Raw errors can contain credentials, request bodies, viewer IDs or signed URLs.
 
 ## What's in the box
 
