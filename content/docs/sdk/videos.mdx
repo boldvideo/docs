@@ -1,7 +1,7 @@
 ---
 title: Videos
-description: List, fetch, and search videos with the SDK
-updated_at: "2026-07-10"
+description: Fetch videos, signed playback and timed WebVTT captions with the SDK
+updated_at: "2026-12-16"
 ---
 
 The `videos` namespace reads video content from your library. Only **public** videos are returned by list endpoints; unlisted videos resolve by direct ID.
@@ -41,16 +41,60 @@ const { data: videos } = await bold.videos.list({
 ## `videos.get(idOrSlug)`
 
 ```typescript
-const { data: video } = await bold.videos.get('video-id');
-const { data: video } = await bold.videos.get('my-video-slug');
+import { streamUrl } from '@boldvideo/bold-js';
 
-console.log(video.title);
-console.log(video.playbackId);   // for your player
-console.log(video.chapters);     // [{ title, start }, …]
-console.log(video.transcript);   // full transcript with segments
+const { data: video } = await bold.videos.get('my-video-slug');
+const src = streamUrl(video);
 ```
 
-Works with either the video's UUID or its slug.
+Use a UUID or slug. For signed playback, `streamUrl(video)` uses the supplied
+stream URL or builds one with the playback token. If it returns `undefined`,
+the response lacks a playable source. Keep signed URLs out of logs and shared caches.
+
+## Timed captions
+
+Use `videos.getTranscriptVtt(idOrSlug)` in version 3.7.0 or later to retrieve
+WebVTT text with cue timings. This server route assumes you have already
+checked that the signed-in member may watch the requested recording.
+
+```typescript
+async function captions(videoId: string, signal: AbortSignal) {
+  const result = await bold.videos.getTranscriptVtt(videoId, {
+    timeout: 14000,
+    maxRedirects: 0,
+    signal,
+  });
+  if (result.status === 'pending') {
+    return new Response(null, {
+      status: 202,
+      headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+    });
+  }
+  return new Response(result.data, {
+    headers: { 'Content-Type': 'text/vtt; charset=utf-8', 'Cache-Control': 'private, no-store' },
+  });
+}
+```
+
+Only a 404 with `transcript_not_ready` becomes `{ status: 'pending', data: null }`.
+A missing or inaccessible video still rejects, as does a storage failure.
+The method uses the same credentials as `videos.get`. A playback token alone
+cannot authorize a transcript request. Keep admin credentials on the server
+and check publication, recording access and viewer entitlement before returning
+any private content.
+
+## Building a custom player
+
+Use `(await bold.settings()).data` for `logoUrl`, `logoDarkUrl`, `faviconUrl`
+and `themeConfig`. Use `video.chapters` for available navigation markers.
+[AI responses](/sdk/ai-methods) can include timestamped video citations for a
+specific question. Check that the source is accessible and has a timestamp
+before offering a jump to that moment.
+
+Keep stable course sections, reviewed highlights, practice cards and exercise
+instructions in your application. The SDK has no endpoint for that curriculum
+or the full internal brand kit. Keep private prompts and member work out of
+player metadata.
 
 ## `videos.search(term)`
 
@@ -71,7 +115,7 @@ The fields you'll actually use:
 | `duration` | Seconds |
 | `thumbnail` | Thumbnail URL |
 | `chapters` | Timestamped chapters |
-| `transcript` | Full transcript (text + segments) |
+| `transcript` | Transcript track metadata. Use `videos.getTranscriptVtt` for timed captions. |
 | `captions` | Caption tracks |
 | `attachments` | Files attached to the video |
 | `downloadUrls` | MP4 / audio downloads |

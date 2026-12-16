@@ -1,67 +1,120 @@
 ---
 title: Viewers & Progress
-description: Sync your members to Bold and track their watch progress
-updated_at: "2026-07-10"
+description: Register members by external ID, resume playback across devices, and mark videos complete
+updated_at: "2026-12-16"
 ---
 
-The `viewers` namespace connects your users to Bold. Create a viewer when someone signs up, look them up by your own user ID, and track what they've watched: the backbone of course dashboards, "continue watching," and personalized AI.
-
-<Callout>
-  These are server-side methods: they use your API key. Call them from your backend.
-</Callout>
+Use `bold.viewers` on your backend to connect an authenticated member to a
+Bold viewer. Your app decides who can watch each recording. Derive the viewer
+ID from the signed-in session and verify access before reading or writing progress.
 
 ## Managing viewers
 
+In version 3.7.0 or later, use `findOrCreate` when a member signs in. Choose a
+stable external ID based on a verified identity provider and subject. The
+example assumes your backend already verified the Google sign-in.
+
 ```typescript
-// Create a viewer when a user signs up
-const { data: viewer } = await bold.viewers.create({
-  name: 'John Doe',
-  externalId: 'user_123',        // your platform's user ID
-  email: 'john@example.com',
-  traits: { plan: 'pro', company_name: 'Acme Inc' }
+const { data: viewer } = await bold.viewers.findOrCreate({
+  externalId: `google:${claims.sub}`,
+  name: claims.name || 'Member',
+  email: claims.email,
+  displayName: claims.given_name,
+  notifyEmail: false,
+  traits: { plan: 'pro' },
 });
-
-// Find them again, by your ID or email
-const { data: viewer } = await bold.viewers.lookup({ externalId: 'user_123' });
-const { data: viewer } = await bold.viewers.lookup({ email: 'john@example.com' });
-
-// Update (note: traits are replaced, not merged)
-await bold.viewers.update(viewer.id, {
-  traits: { plan: 'enterprise' }
-});
-
-// List everyone
-const { data: viewers } = await bold.viewers.list();
 ```
 
-`traits` are freeform: plan, cohort, experience level. They feed AI personalization: the more Bold knows about who's asking, the better the answer fits.
+The method looks up the external ID first. If it finds a viewer, it returns
+the stored profile and preserves admin edits. On a 404 it creates the viewer.
+If another request wins the race, it checks that same external ID once after
+a 422. A duplicate email alone cannot link accounts. If the ID is still missing,
+the original validation error reaches your app.
+
+Both `findOrCreate` and `create` accept `name`, `email`, `externalId`, `traits`,
+`displayName`, `firstName`, `lastName`, `avatarUrl`, `notifyEmail` and `notifyPush`.
+Both require a name. Only `findOrCreate` requires an external ID.
+
+```typescript
+// Fetch without creating. An absent viewer returns 404.
+const existing = await bold.viewers.lookup({ externalId: viewer.externalId! });
+
+// Update deliberately. Supplying traits replaces the existing map.
+await bold.viewers.update(viewer.id, { traits: { plan: 'enterprise' } });
+
+// List identities one page at a time.
+const { data: viewers, meta } = await bold.viewers.list({ page: 1, pageSize: 20 });
+const hasMore = meta.page < meta.totalPages;
+```
+
+The viewer list is a directory sorted by name. Its metadata includes `page`,
+`pageSize`, `totalEntries` and `totalPages`. If you manage your own sessions
+and need recent viewers by recording, record authorized opens in your backend.
+Store a viewer ID, recording ID and opening time. Restrict the list to
+authorized hosts and keep member work private. Device sessions and AI
+engagement events have separate purposes.
 
 ## Progress tracking
 
+Save the absolute playhead and the full recording duration in whole seconds.
+For a section that starts at 90 seconds, a position 30 seconds into the
+section is `currentTime: 120`. Save periodically, about every 5–10 seconds.
+
 ```typescript
-// Save progress as the video plays (every 5–10 seconds is plenty)
-await bold.viewers.saveProgress(viewerId, videoId, {
-  currentTime: 120,   // seconds
-  duration: 600
+const saved = await bold.viewers.saveProgress(viewer.id, videoId, {
+  currentTime: 120,
+  duration: 600,
 });
-
-// currentTime === duration marks the video complete
-await bold.viewers.saveProgress(viewerId, videoId, {
-  currentTime: 600,
-  duration: 600
-});
-
-// Read progress for one video
-const { data: progress } = await bold.viewers.getProgress(viewerId, videoId);
-console.log(`${progress.percentage}% complete`);
-
-// A course dashboard in one call
-const { data: progress, meta } = await bold.viewers.listProgress(viewerId, {
-  collectionId: 'course-collection-id',
-  completed: false          // only in-progress videos
-});
-console.log(`Completed ${meta.completed} of ${meta.total} videos`);
 ```
+
+Check **`saved.rateLimited`** even on HTTP 200. When the server sends
+`X-Rate-Limited: true`, it skipped the write and `saved.data` contains the
+previous position. Keep the current local playhead and send the newest
+position on your next save. Call this from the server so the header is visible.
+
+### Resume on another device
+
+```typescript
+import { ViewerAPIError } from '@boldvideo/bold-js';
+
+async function resume(viewerId: string, videoId: string) {
+  try {
+    const { data } = await bold.viewers.getProgress(viewerId, videoId);
+    return data.currentTime;
+  } catch (error) {
+    // Check access and the recording ID before treating missing progress as a fresh start.
+    if (error instanceof ViewerAPIError && error.status === 404) return 0;
+    throw error;
+  }
+}
+```
+
+A progress record stores one position per viewer and video. Keep watched
+intervals, individual section completion and private review answers in your
+own application if you need that level of detail.
+
+### Complete or reset a video
+
+Reaching the duration can produce 100% while `completed` is still false.
+Call `completeProgress` on an existing record when the viewer finishes.
+
+```typescript
+const { data: finished } = await bold.viewers.completeProgress(viewer.id, videoId);
+// finished.completed is true and finished.completedAt holds the completion time.
+
+const { data: records, meta: totals } = await bold.viewers.listProgress(viewer.id, {
+  collectionId: 'course-collection-id',
+});
+```
+
+When the viewer chooses to start over, delete the record.
+
+```typescript
+await bold.viewers.resetProgress(viewer.id, videoId);
+```
+
+Reset resolves to `undefined`. Reading, completing or resetting a missing
+record returns 404. Save a position to create a fresh record.
 
 ## Viewer memory
 
