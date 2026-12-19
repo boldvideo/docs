@@ -1,10 +1,10 @@
 ---
 title: AI Methods
-description: Chat, semantic search, recommendations, and browser-direct AI access tokens, grounded in your videos
-updated_at: "2026-12-09"
+description: Chat, viewer history, keyword and semantic search, recommendations, and browser-direct AI access tokens, grounded in your videos
+updated_at: "2026-12-19"
 ---
 
-The `ai` namespace is how your app talks to Bold's AI. Chat, search, and recommendations stream by default (see [Streaming](/sdk/streaming)) and accept `stream: false` for plain JSON. Conversation history methods return JSON.
+The `ai` namespace is how your app talks to Bold's AI. Chat, semantic search, and recommendations stream by default (see [Streaming](/sdk/streaming)) and accept `stream: false` for plain JSON. History and keyword search methods return JSON.
 
 ## `ai.chat(options)`
 
@@ -49,6 +49,7 @@ const stream = await bold.ai.chat({
 |--------|------|---------|-------------|
 | `prompt` | `string` | - | The question (required) |
 | `stream` | `boolean` | `true` | SSE stream vs JSON |
+| `starter` | `ChatStarter` | - | Record how the first turn started, such as `{ kind: "suggested_question" }`. Ignored on follow-ups. Available from 3.8.0. |
 | `videoId` | `string` | - | Scope to a single video |
 | `currentTime` | `number` | - | Playback position (with `videoId`) |
 | `focus` | `ChatFocus` | - | Focus on a video (`{ videoId, currentTime? }`) while keeping library/entitlement context |
@@ -140,6 +141,43 @@ for await (const event of stream) {
 | `context` | `AIContextMessage[]` | - | Previous turns |
 | `stream` | `boolean` | `true` | SSE stream vs JSON |
 
+## Viewer history and keyword search
+
+From SDK 3.8.0, use `ai.listHistory` for one list of video and library conversations the viewer can open. With a [token-backed client](#browser-direct-streaming-with-ai-access-tokens), Bold gets the viewer and permissions from the token.
+
+```typescript
+const page = await bold.ai.listHistory({ limit: 20 });
+const { items } = await bold.ai.searchHistory({ query: 'pricing' });
+const hit = items[0];
+
+if (hit) {
+  const thread = await bold.ai.getHistory(hit.conversationId);
+  const match = thread.messages.find(m => m.id === hit.messageId);
+  // A title match has no messageId. Show the whole thread in that case.
+  // Offer a reply only when thread.canContinue is true.
+}
+```
+
+For the next page, pass `page.pagination.nextCursor` as `cursor` when present. Keep the same filters. Pass `videoId` to include questions asked about one video, including library chats that started with that video in focus.
+
+On a trusted server, use a verified access key and pass both `viewer` and `access` from the authenticated session on each personal request. Keep the key on the server. If access is denied, keep the conversation hidden.
+
+### Search the library and conversations together
+
+`ai.searchUnified` returns keyword matches as JSON without generating an answer. Omit `sources` to search all available groups, including videos and attachments. A public library search returns no personal matches.
+
+```typescript
+const { groups } = await bold.ai.searchUnified({
+  query: 'pricing',
+  sources: ['moments', 'conversations'],
+});
+const firstMoment = groups.moments?.items[0];
+```
+
+Use `firstMoment.videoId` and `firstMoment.startSeconds` to open a matching passage. Each group reports `available` and `hasMore`. To load more results from one group, request only that source and pass `offset` and `limit`.
+
+Searches default to previews. For a submitted library search, set `preview: false` and supply a new UUID as `requestId`. Reuse it for retries. Previews and personal history searches don’t record a search interaction.
+
 ## `ai.getConversation(id)`
 
 ```typescript
@@ -195,6 +233,8 @@ Returns `ConversationList`: `{ conversations: ConversationSummary[], pagination:
 | `status` | `string` | Conversation status |
 | `messageCount` | `number` | Number of messages |
 | `video` | `ConversationVideo \| null` | Only populated for video-scoped conversations |
+| `focusVideo`, `currentTime` | optional | First focused video and its initial playhead time in seconds, when available |
+| `starter` | optional | How the conversation began. Older entries may have an unknown starter. |
 | `createdAt`, `updatedAt` | `string` | Creation and update timestamps |
 | `channel` | `'portal' \| 'embed' \| 'api' \| 'mcp' \| 'unknown'` | Where the conversation came from |
 | `client` | `string \| null` | Client metadata |
